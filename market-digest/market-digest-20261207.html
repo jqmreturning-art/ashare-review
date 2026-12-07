@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>昨日市场大V观点整理 · 2026-12-06</title>
+<style>
+  :root{
+    --blue:#1e3a8a; --indigo:#4f46e5; --purple:#7c3aed;
+    --ink:#1f2937; --sub:#6b7280; --line:#e5e7eb;
+    --bg:#f7f8fb; --card:#ffffff; --red:#dc2626; --green:#16a34a;
+    --up:#dc2626; --down:#16a34a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.7;font-size:15px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:0 18px 64px}
+  .banner{background:linear-gradient(135deg,#1e3a8a 0%,#4f46e5 55%,#7c3aed 100%);
+    border-radius:24px;padding:34px 32px;color:#fff;margin:22px 0 26px;box-shadow:0 12px 30px rgba(79,70,229,.22)}
+  .banner .tag{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+    padding:3px 12px;border-radius:999px;font-size:12.5px;letter-spacing:.5px;margin-bottom:14px}
+  .banner h1{font-size:30px;font-weight:800;letter-spacing:1px;margin-bottom:10px}
+  .banner .date{font-size:14px;opacity:.92}
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px}
+  .kpi{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:12px 10px;text-align:center}
+  .kpi .num{font-size:21px;font-weight:800;line-height:1.2}
+  .kpi .cap{font-size:11.5px;opacity:.9;margin-top:4px}
+  @media(max-width:780px){.kpis{grid-template-columns:repeat(2,1fr)}.banner h1{font-size:23px}.banner{padding:26px 20px}.kpi .num{font-size:18px}}
+  section{background:var(--card);border-radius:18px;padding:24px 26px;margin-bottom:20px;box-shadow:0 3px 12px rgba(17,24,39,.05);border:1px solid var(--line)}
+  h2{font-size:21px;font-weight:800;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+  h2 .idx{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;
+    background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;font-size:15px;font-weight:800;flex:0 0 auto}
+  h2 .sub{font-size:13px;font-weight:500;color:var(--sub);margin-left:2px}
+  .lead{color:var(--sub);font-size:14px;margin:10px 0 16px}
+  .ov-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .ov-card{border-left:4px solid var(--indigo);background:#f5f6ff;border-radius:10px;padding:14px 16px}
+  .ov-card h3{font-size:15px;font-weight:700;margin-bottom:6px;color:var(--blue)}
+  .ov-card p{font-size:13.5px;color:#374151}
+  @media(max-width:780px){.ov-grid{grid-template-columns:1fr}}
+  .news-cat{margin-bottom:18px}
+  .news-cat h3{font-size:15.5px;font-weight:700;color:var(--purple);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .news-cat h3::before{content:"";width:8px;height:8px;border-radius:2px;background:linear-gradient(135deg,#4f46e5,#7c3aed)}
+  .news-item{background:#fafafe;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin-bottom:9px;font-size:14px}
+  .news-item b{color:var(--ink)}
+  .news-item .src{color:var(--sub);font-size:12.5px;margin-top:4px}
+  .news-item .num{display:inline-block;background:var(--indigo);color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px;margin-right:7px;vertical-align:middle}
+  .vtab-bar{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:4px 2px 12px;border-bottom:1px solid var(--line);margin-bottom:18px}
+  .vtab{flex:0 0 auto;border:1px solid var(--indigo);background:#fff;color:var(--indigo);font-weight:700;
+    font-size:13px;padding:8px 14px;border-radius:10px;cursor:pointer;transition:.15s;white-space:nowrap}
+  .vtab:hover{background:#eef0ff}
+  .vtab.active{background:linear-gradient(135deg,#4f46e5 0%,#7c3aed 100%);color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(124,58,237,.32)}
+  .vpanel{display:none}
+  .vpanel.active{display:block}
+  .cat-head{background:linear-gradient(135deg,#eef0ff,#f5f0ff);border-left:5px solid var(--purple);
+    border-radius:12px;padding:14px 18px;margin-bottom:16px}
+  .cat-head h3{font-size:17px;font-weight:800;color:var(--blue)}
+  .cat-head .cap{font-size:13px;color:var(--sub);margin-top:4px}
+  .vp-card{border:1px solid var(--line);border-radius:12px;padding:15px 18px;margin-bottom:13px;background:#fff}
+  .vp-card .vno{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:var(--indigo);border-radius:6px;padding:1px 8px;margin-right:8px}
+  .vp-card h4{font-size:15.5px;font-weight:750;display:inline;color:var(--ink)}
+  .vp-card .log{margin-top:8px;font-size:14px;color:#374151}
+  .vp-card .who{margin-top:8px;font-size:12.5px;color:var(--purple);font-weight:600}
+  .cd-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .cd-box{border-radius:12px;padding:16px 18px}
+  .cd-box.cons{background:#eefaf3;border:1px solid #c8e6d2}
+  .cd-box.div{background:#fff5f2;border:1px solid #f3cfc4}
+  .cd-box h3{font-size:15px;font-weight:800;margin-bottom:10px}
+  .cd-box.cons h3{color:#15803d}.cd-box.div h3{color:#c2410c}
+  .cd-box li{font-size:13.5px;margin:0 0 9px 16px}
+  @media(max-width:780px){.cd-grid{grid-template-columns:1fr}}
+  .att{font-size:13px;color:#374151}
+  .att table{width:100%;border-collapse:collapse;font-size:12.8px;margin-top:8px}
+  .att th,.att td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  .att th{background:#f3f4f8;font-weight:700;color:var(--blue)}
+  .att .ok{color:var(--green);font-weight:700}
+  .att .miss{color:var(--red);font-weight:700}
+  .note{background:#fffaf0;border:1px solid #f3e0b5;border-radius:10px;padding:10px 14px;font-size:12.8px;color:#7a5a00;margin-top:12px}
+  .warn{background:#fff5f2;border:1px solid #f3cfc4;border-radius:10px;padding:12px 16px;font-size:13.5px;color:#9a3412}
+  .foot{text-align:center;color:var(--sub);font-size:12px;margin-top:24px}
+  .up{color:var(--up);font-weight:700}.down{color:var(--down);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="banner">
+    <span class="tag">每日市场大V观点整理 · 自动生成</span>
+    <h1>昨日市场大V观点整理</h1>
+    <div class="date">2026-12-06（周一） · 数据来源：富国文档库 MCP（松粿文档库）· 大V知识库 / 富国基金</div>
+    <div class="kpis">
+      <div class="kpi"><div class="num">+0.34%</div><div class="cap">上周上证指数·创业板指 -3.68%</div></div>
+      <div class="kpi"><div class="num">1.96 万亿</div><div class="cap">全周日均成交额·较上周增 3632 亿</div></div>
+      <div class="kpi"><div class="num">8000 亿元</div><div class="cap">10 月以来股票型 ETF 净申购·规模 3.1 万亿</div></div>
+      <div class="kpi"><div class="num">932 亿元</div><div class="cap">融资保证金下调后 4 日融资余额增量</div></div>
+      <div class="kpi"><div class="num">-6.4%</div><div class="cap">费城半导体指数周五跌幅·AI 硬件重定价</div></div>
+    </div>
+  </div>
+
+  <!-- ① 昨日概览 -->
+  <section>
+    <h2><span class="idx">①</span>昨日概览<span class="sub">2026-12-06 周一大市</span></h2>
+    <p class="lead">12 月 6 日的核心矛盾是<b>政策底与资金托底已经落地，但海外 AI 叙事重定价与加密资产去杠杆仍在压制风险偏好</b>：上周上证指数累计上涨 0.34%、创业板指下跌 3.68%，全周日均成交 1.96 万亿元；周末股票型 ETF 净申购近 8000 亿元、回购增持超 600 亿元、融资余额四日增加 932 亿元，稳定型与杠杆型资金同步入场。产业线上，DeepInfer 在昇腾平台开放生产级推理代码、摩尔线程实现 2 万卡 GPU 交付，国产算力闭环验证加速；海外线则是 OpenAI 年化营收不及内部目标、英伟达推迟季报并披露内控缺陷，抗量子密码成为新主线。机构普遍认为底部区域再次确认，但对反弹能否转为反转、AI 仓位是否出清仍有明显分歧。</p>
+    <div class="ov-grid">
+      <div class="ov-card"><h3>盘面：冲高回落后进入底部反复确认期</h3><p>上周（11/30—12/4）上证指数 +0.34%、科创 50 +1.10%、中证 500 +1.61%，创业板指 -3.68%、沪深 300 -1.41%；日均成交 1.96 万亿元、较前一周放量 3632 亿元。周五受海外消息冲击，AI 硬件链集中兑现，资金退守权重防御。</p></div>
+      <div class="ov-card"><h3>资金：ETF 与回购托底，融资盘接力</h3><p>10 月以来股票型 ETF 净申购近 8000 亿元、总规模 3.1 万亿元，11/27 国常会以来增超 2000 亿元；上市公司回购增持超 600 亿元，另有约 680 家公司待实施约 1400 亿元；融资保证金降至 80% 后，融资余额四日累计增加 932 亿元。</p></div>
+      <div class="ov-card"><h3>产业：国产算力兑现，PQC 由主题走向工程</h3><p>摩尔线程 MTT S5000 实现单体智算集群 2 万卡交付；DeepInfer 在昇腾平台开放生产级推理代码。OpenAI 与 Anthropic 联合声明将后量子密码迁移提前至 2027 年上半年，上周网络安全、抗量子密码概念分别上涨 17.36%、17.33%。</p></div>
+      <div class="ov-card"><h3>海外：紧缩边际缓和，AI 叙事仍在重估</h3><p>美国 11 月非农减少 6000 人、前两月下修 7.8 万人，市场维持 12 月加息 25bp 押注但削减明年激进紧缩预期；10 年期美债回到 5% 附近。比特币周末一度跌破 4 万美元后又回升，纳指 12/6 启动 23 小时交易，A 股盘中海外映射更即时。</p></div>
+    </div>
+  </section>
+
+  <!-- ② 新闻要点 -->
+  <section>
+    <h2><span class="idx">②</span>新闻要点<span class="sub">MCP 观点素材中的事实信息</span></h2>
+    <div class="news-cat"><h3>政策与宏观</h3>
+      <div class="news-item"><span class="num">01</span>证监会 12 月 4 日就内幕交易、利用未公开信息交易（老鼠仓）两项行政处罚实施规则征求意见，为期一个月，细化行为认定与裁量尺度。<div class="src">来源：券商中国《周末大消息！证监会，最新发布！》（2026-12-06）；中国基金报《刚刚，大涨！周末，利好来了》（2026-12-06）</div></div>
+      <div class="news-item"><span class="num">02</span>证监会通报公司治理专项行动半年进展：聚焦重点公司、重点人员、重点事项，推动案例上千家次，督促追回违规发放的高管薪酬。<div class="src">来源：中国基金报《信息量大！刚刚，证监会最新发声》（2026-12-06）；中国证券报《证监会，最新发声》（2026-12-06）</div></div>
+      <div class="news-item"><span class="num">03</span>12 月政治局会议与中央经济工作会议临近，中信建投等认为有望成为未来两周核心催化；美联储 12 月议息、日央行 12/17—18 会议构成外部变量。<div class="src">来源：券商中国《十大券商一周策略》（2026-12-06）；券商中国《加息25个基点？！美联储，重磅来袭！》（2026-12-06）</div></div>
+      <div class="news-item"><span class="num">04</span>国家航天局发布《重复使用运载火箭标准体系（1.0 版）》，含 10 个一级板块、65 个二级分支；国家知识产权局发布「人工智能+」脑机接口专利申请指引。<div class="src">来源：中国证券报《我国为重复使用火箭设立标准体系》（2026-12-06）；券商中国《聚焦「人工智能+」脑机接口》（2026-12-06）</div></div>
+    </div>
+    <div class="news-cat"><h3>资金面</h3>
+      <div class="news-item"><span class="num">01</span>10 月以来股票型 ETF 净申购近 8000 亿元，总规模升至 3.1 万亿元；11/27 国常会以来规模增加超 2000 亿元，稳市资金借 ETF 集中入场。<div class="src">来源：中国基金报《A股，大消息！8000亿元ETF、600亿元回购》（2026-12-06）；中国证券报《信号明显，股票型ETF规模一周增超2000亿元》（2026-12-06）</div></div>
+      <div class="news-item"><span class="num">02</span>10 月初以来 A 股上市公司回购增持实施金额超 600 亿元，约 680 家已披露计划的公司距规模上限仍有约 1400 亿元空间。<div class="src">来源：中国基金报《A股，大消息！》（2026-12-06）</div></div>
+      <div class="news-item"><span class="num">03</span>融资保证金比例由 100% 降至 80%，11/30 实施后融资余额四日累计增加 932 亿元，融资买入占全市场比重从不足 8% 升至约 10%。<div class="src">来源：中国证券报《信号明显，股票型ETF规模一周增超2000亿元》（2026-12-06）；华泰证券策略研究《A股周观点》（2026-12-06）</div></div>
+      <div class="news-item"><span class="num">04</span>上周南向资金净买入约 191 亿港元，为 9 月下旬以来最大单周净流入；EPFR 口径整体外资净流入 9.5 亿美元，但主动外资仍净流出 0.8 亿美元。<div class="src">来源：华泰证券策略研究《港股周观点 以调结构应对震荡筑底期》（2026-12-06）</div></div>
+      <div class="news-item"><span class="num">05</span>截至 11 月末理财产品存量规模 34.3 万亿元、环比回落 0.6 万亿元，破净率升至 12.38%、兑付收益达标率降至 25%，均为 2022 年赎回潮以来低点。<div class="src">来源：券商中国《超万只理财回撤超60BP！三大理财公司走进银行渠道安抚》（2026-12-06）</div></div>
+    </div>
+    <div class="news-cat"><h3>板块与产业</h3>
+      <div class="news-item"><span class="num">01</span>摩尔线程公告 MTT S5000 首次在单体智算集群实现 2 万卡批量交付；12/7 约 1.86 亿股限售股解禁（占总股本 39.55%），多家战投表态不减持，公司另有 5—10 亿元回购方案。<div class="src">来源：中国基金报《摩尔线程，重要公告》（2026-12-06）；中国证券报《解禁窗口临近，摩尔线程多家战略股东表态不减持》（2026-12-06）</div></div>
+      <div class="news-item"><span class="num">02</span>OpenAI 与 Anthropic 联合确认在测试中分别发现现有密码学底层数学弱点，已将后量子密码迁移提前至 2027 年上半年；上周 A 股网络安全、抗量子密码、AI 安全概念分别上涨 17.36%、17.33%、16.28%。<div class="src">来源：华尔街见闻《OpenAI和Anthropic罕见联合确认》（2026-12-06）；富国基金《富国观市丨输入性风险的「压力测试」》（2026-12-06）</div></div>
+      <div class="news-item"><span class="num">03</span>恒生科技指数 12/7 起由 30 只扩容至 50 只，新增中际旭创、立讯精密、宁德时代等 20 只；预计带动被动跟踪产品调整约 12% 成份股持仓。<div class="src">来源：券商中国《港股，重大调整！明日生效！》（2026-12-06）</div></div>
+      <div class="news-item"><span class="num">04</span>10 只纳指 ETF 因二级市场价格明显高于 IOPV，12/7 开市起停牌 1 小时、10:30 复牌，基金公司提示溢价风险。<div class="src">来源：券商中国《集体公告！停牌1小时》（2026-12-06）</div></div>
+      <div class="news-item"><span class="num">05</span>「算力金属」需求上行：金属铟价格从 2020 年不足 100 万元/吨升至约 450 万元/吨；PCB 微型钻针月产能由约 7000 万支增至接近 1.1 亿支。<div class="src">来源：券商中国《「算力金属」爆发，价格大涨！》（2026-12-06）</div></div>
+    </div>
+    <div class="news-cat"><h3>海外市场</h3>
+      <div class="news-item"><span class="num">01</span>美国 11 月非农就业减少 6000 人（预期 +9 万），9—10 月合计下修 7.8 万人，失业率降至 4%；市场仍押注 12 月加息 25bp 至 4.00%—4.25%，但削减 2027 年激进加息押注。<div class="src">来源：券商中国《加息25个基点？！美联储，重磅来袭！》（2026-12-06）；富国基金《富国观市》（2026-12-06）</div></div>
+      <div class="news-item"><span class="num">02</span>OpenAI 截至 11 月年化营收约 500 亿美元、较内部四季度目标低近 20%；英伟达推迟提交 10-Q 并披露内控重大缺陷，周五费城半导体指数跌 6.4%、韩国 KOSPI 跌 5.01%。<div class="src">来源：华尔街见闻《「一切取决于AI交易」！高盛》（2026-12-06）；价值发现者《当前AI和创新药的估值是相反的》（2026-12-06）</div></div>
+      <div class="news-item"><span class="num">03</span>比特币 12/5 一度跌破 4.2 万美元、较峰值回撤约 58%，24 小时 52 万人爆仓约 38 亿美元；12/6 晚间回升至约 4.7 万美元、日内涨超 11%。<div class="src">来源：白馥说《比特币要完了么？》（2026-12-06）；中国基金报《刚刚，大涨！周末，利好来了》（2026-12-06）</div></div>
+      <div class="news-item"><span class="num">04</span>纳斯达克等五家美国交易所 12/6 启动「23/5」交易，新增夜间时段对应北京时间 10:00—17:00，与 A 股盘中重叠；花旗等机构初期暂不接入，流动性深度仍待观察。<div class="src">来源：券商中国《明日！美股，重磅来袭！》（2026-12-06）；中国基金报《周末大消息！影响一周市场的十大消息》（2026-12-06）</div></div>
+      <div class="news-item"><span class="num">05</span>COMEX 铜期货净多头头寸较 9 月峰值回撤 80%，11 月铜价单月下跌近 15%，COMEX 对 LME 溢价基本消失。<div class="src">来源：券商中国《资金大撤离！「铜博士」，净多头头寸回撤80%》（2026-12-06）</div></div>
+    </div>
+  </section>
+
+  <!-- ③ 大V观点（按品类分组 · Tab切换） -->
+  <section>
+    <h2><span class="idx">③</span>大V观点<span class="sub">按品类分组 · 共 19 条</span></h2>
+    <p class="lead">以下观点来自当日 MCP 知识库文档，按核心矛盾归类至 5 个品类，点击标签切换查看（默认展开第 1 类）。</p>
+
+    <div class="vtab-bar" id="vtab-bar">
+      <button type="button" class="vtab" data-tab="vp-A">A 政策与制度：稳市从表态进入工具落地 4</button>
+      <button type="button" class="vtab" data-tab="vp-B">B 市场位置与情绪：底部反复确认，反弹仍待验证 4</button>
+      <button type="button" class="vtab" data-tab="vp-C">C 资金与筹码：稳定盘和杠杆盘接力，负债端仍是约束 4</button>
+      <button type="button" class="vtab" data-tab="vp-D">D 产业与配置：海外 AI 重定价下的国产替代与主题轮动 4</button>
+      <button type="button" class="vtab" data-tab="vp-E">E 配置纪律：不把底部当反转，也不把波动当灾难 3</button>
+    </div>
+
+    <!-- A -->
+    <div class="vpanel" id="vp-A">
+      <div class="cat-head">
+        <h3>A 政策与制度：稳市从表态进入工具落地</h3>
+        <div class="cap">国常会把「国家队」与类平准基金写入稳市框架，融资保证金下调、ETF 净申购和监管规则补位同步发生；政策底不再只是预期，但从中期制度到短期行情仍需时间传导。</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">01</span><h4>稳市机制从应急转向常态化，政策底已被反复确认</h4>
+        <div class="log">11/27 国常会提出加力发挥「国家队」稳市作用、优化中央汇金类平准基金功能；本周融资保证金下限由 100% 降至 80% 落地，央行连续两日开展万亿级隔夜逆回购、周五再做 8000 亿元 3 个月买断式操作。稳市工具箱持续充实，对指数下方形成支撑。</div>
+        <div class="who">公众号：富国基金、券商中国、华西证券（券商中国）</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">02</span><h4>监管补位是慢变量，治理从条文走向案例</h4>
+        <div class="log">证监会公司治理专项行动半年推动案例上千家次，重点督促更换不合规董秘、追回虚假业绩对应高管薪酬；内幕交易与老鼠仓处罚规则首次专门立项。制度供给改善的是市场生态，而非单周涨跌。</div>
+        <div class="who">公众号：中国基金报、中国证券报</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">03</span><h4>未来两周的核心催化是会议措辞的边际变化</h4>
+        <div class="log">12 月政治局会议与中央经济工作会议将先后落地。近三年政治局会议通稿未涉及赤字、特别国债等具体数字，增量信息主要在财政与货币政策定调词、重点任务排序上；中央经济工作会议再看财政力度。</div>
+        <div class="who">公众号：中信建投（券商中国）、郁言债市（国泰海通固收）</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">04</span><h4>美股 23/5 交易削弱隔夜缓冲，A 股盘中映射更即时</h4>
+        <div class="log">纳斯达克新增夜间时段对应北京时间 10:00—17:00，与 A 股交易时段重叠；海外定价信号传导更快，原有隔夜信息缓冲弱化，但初期花旗等买方暂不接入，流动性深度仍需观察。</div>
+        <div class="who">公众号：券商中国、富国基金</div>
+      </div>
+    </div>
+
+    <!-- B -->
+    <div class="vpanel" id="vp-B">
+      <div class="cat-head">
+        <h3>B 市场位置与情绪：底部反复确认，反弹仍待验证</h3>
+        <div class="cap">指数冲高回落、量能不低，前期低点附近的政策与资金反馈成为验证窗口；情绪指标修复与「高斜率阶段结束」的判断并存，短期交易胜率下降。</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">05</span><h4>底部区域或再次确认，但走出来需要时间</h4>
+        <div class="log">上周上证指数 +0.34%、创业板指 -3.68%、科创 50 +1.10%，国常会定义之后底部区域大致探明；但周五显著调整、波动率仍大，12 月议息、年底经济工作会议与关税、油价问题尚未落地，行情迅速反转的条件不足。</div>
+        <div class="who">公众号：复利无声</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">06</span><h4>反弹高斜率阶段或告一段落，震荡整固等待验证</h4>
+        <div class="log">政策底部已现、超跌修复较充分，杠杆资金回流带动交投回暖；从反弹走向反转仍需内需政策加力、海外 AI 盈利企稳和增量资金持续流入三项验证，配置由超跌弹性转向逻辑强化方向。</div>
+        <div class="who">公众号：华泰证券策略研究</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">07</span><h4>反弹强度看三项指标：成交量、融资余额、AI 新主线</h4>
+        <div class="log">长城基金提出观察成交量回调后能否再放大且上涨家数增加、融资余额能否持续抬升而非单周脉冲、AI 硬件拥挤度消化后能否催生新主线；若继续下探，重点看 11/27 低点附近的政策与资金反馈。</div>
+        <div class="who">公众号：长城基金（中国证券报）、郁见投资</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">08</span><h4>量化信号改善：短期成长仍有空间，长期偏好防御</h4>
+        <div class="log">情绪模型得分由 1 分升至 3 分，趋势与加权信号转正，中证 1000/2000 稳健资金流为正；但均线强弱总分仅 47/240、处于近三年 16% 分位，仍接近底部区间，长期看好盈利稳定、现金流充裕的防御资产。</div>
+        <div class="who">公众号：国泰海通金工</div>
+      </div>
+    </div>
+
+    <!-- C -->
+    <div class="vpanel" id="vp-C">
+      <div class="cat-head">
+        <h3>C 资金与筹码：稳定盘和杠杆盘接力，负债端仍是约束</h3>
+        <div class="cap">ETF、回购与融资三路资金共同托底，但机构判断增量主要来自存量融资盘回补；理财负反馈缓和而未结束，债市年末配置窗口可能后移。</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">09</span><h4>稳定型资金承接、杠杆资金提活跃度，合力支撑修复</h4>
+        <div class="log">宽基 ETF 前期份额明显增长后维持高位，周五股票型 ETF 单日净流入 207.78 亿元；融资余额首日增约 578 亿元、全周增约 932 亿元，两融余额占流通市值约 2.45%、接近十年均值，杠杆仍属合理区间。</div>
+        <div class="who">公众号：华泰证券策略研究、中国基金报、富国基金</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">10</span><h4>主动降波：融资回补是脉冲，不宜按增量牛市定价</h4>
+        <div class="log">传统低波产品破净趋势延续，投资者转向现金、跨境理财与稳健型股票；短期权益增量主要来自存量融资盘回补，量级难及 2015Q4、持续性有限。建议行业分散、聚焦龙头，回避涨价链与高融资边缘小票。</div>
+        <div class="who">公众号：中信证券（券商中国）</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">11</span><h4>理财净值修复已启动，但负债端稳定仍需观察</h4>
+        <div class="log">截至 12/3，10 年期国债收益率下探至约 1.54%，权益回到 3600 点上方，多家理财公司称产品进入修复通道；但 12 月首周理财规模仍减少约 2535 亿元，城投非标违约与免税政策预期仍可能触发赎回扰动。</div>
+        <div class="who">公众号：中国证券报、券商中国、郁言债市</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">12</span><h4>债市偏强季节性存在，但 2026 年增量买盘或延后</h4>
+        <div class="log">近五年 12 月下半月 10 年、30 年国债收益率全部下行，但今年理财优先稳负债、银行对超长债偏交易，真正配置力量可能要到最后一至两周释放；短端同业存款降息后 R001 降至约 1.3%，套息息差改善而长端赔率下降。</div>
+        <div class="who">公众号：国泰海通固收研究、郁言债市、业谈债市</div>
+      </div>
+    </div>
+
+    <!-- D -->
+    <div class="vpanel" id="vp-D">
+      <div class="cat-head">
+        <h3>D 产业与配置：海外 AI 重定价下的国产替代与主题轮动</h3>
+        <div class="cap">同一条 AI 主线上，海外链因商业化与治理风险被下调，国产链因订单和生态验证被上调；资金转向抗量子密码、低位消费与红利防御。</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">13</span><h4>海外 AI 叙事重估，国产算力闭环验证加速</h4>
+        <div class="log">OpenAI 年化营收比内部目标低近 20%、英伟达推迟季报并披露内控缺陷；与之相对，DeepInfer 在昇腾平台开放生产级推理代码，某 2.74 万亿参数模型在昇腾 950DT 上吞吐为海外同类芯片约 3 倍，摩尔线程完成 2 万卡交付。</div>
+        <div class="who">公众号：富国基金、郁见投资、国泰海通证券研究</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">14</span><h4>抗量子密码从事件催化走向工程化迁移</h4>
+        <div class="log">OpenAI 与 Anthropic 将后量子密码迁移提前至 2027 年上半年，谷歌 Chrome 对旧 P-256 证书发出警告；上周 A 股抗量子密码、网络安全、AI 安全概念涨幅均超 16%，机构关注密码芯片、密码设备、迁移服务与量子保密通信。</div>
+        <div class="who">公众号：国泰海通证券研究、华尔街见闻、富国基金</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">15</span><h4>科技内部要挑订单可验证的方向</h4>
+        <div class="log">半导体设备受国产先进制程与存储扩产带动，明年订单有望改善；PCB、通信设备可适度降权。高速光模块行业重心已从样品研发切换至客户认证与排产交付，仅送样未量产的技术方向保持审慎。</div>
+        <div class="who">公众号：华泰证券策略研究、国泰海通证券研究、中信证券（券商中国）</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">16</span><h4>低位消费与红利成为震荡期的共同底仓</h4>
+        <div class="log">食品饮料上周涨 3.03%，白酒在缩量阶段获资金回流，家电以旧换新国补进入收官阶段；机构建议红利打底并注意拥挤后的波动，同时关注银行、公用事业、乳品、啤酒、调味品等低估值稳健龙头。</div>
+        <div class="who">公众号：中国证券报、国泰海通证券研究、东方证券（券商中国）</div>
+      </div>
+    </div>
+
+    <!-- E -->
+    <div class="vpanel" id="vp-E">
+      <div class="cat-head">
+        <h3>E 配置纪律：不把底部当反转，也不把波动当灾难</h3>
+        <div class="cap">中外资机构对中期回报偏乐观，但对 AI 增速预期与仓位提出约束；普通投资者更被强调降波、分散、拉长考核，避免在情绪低点做不可逆动作。</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">17</span><h4>估值已反映悲观预期，但 AI 需要精挑细选</h4>
+        <div class="log">高盛预测 2027 年 MSCI 中国与沪深 300 分别上涨 23%、10%，摩根大通建议超配中国与韩国；同时提示机构 AI 持仓偏高、商业化需转化为收入与自由现金流，投资须下调增速预期。</div>
+        <div class="who">公众号：券商中国（引高盛、摩根大通、富达国际、中信证券）</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">18</span><h4>底部震荡中少做短线，定投比择时更适配</h4>
+        <div class="log">底部区域反复震荡会压低短期交易胜率与情绪溢价；以闲钱维持定投发车、偏红利与低位板块、搭配债券现金类，先求不败再求胜。创业板波动大，仓位宜控制在 15%—20% 并用成长/价值再平衡。</div>
+        <div class="who">公众号：复利无声、银行螺丝钉、投基摸狗</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">19</span><h4>黄金有双重催化，但交易盘可考虑阶段性止盈</h4>
+        <div class="log">非农走弱压低加息预期、加密货币崩盘资金外溢，对黄金构成短期双重利好；表舅提示若黄金仓位过高且纯为交易属性，这正是较好的止盈窗口之一。</div>
+        <div class="who">公众号：表舅是养基大户</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ 共识与分歧 -->
+  <section>
+    <h2><span class="idx">④</span>共识与分歧<span class="sub">来自当日观点归纳</span></h2>
+    <div class="cd-grid">
+      <div class="cd-box cons">
+        <h3>共识</h3>
+        <ul>
+          <li>政策底与稳市工具被普遍认可：国常会明确「国家队」与类平准基金定位，ETF 净申购近 8000 亿元、回购增持超 600 亿元、融资余额四日增 932 亿元构成三路资金支撑。</li>
+          <li>底部区域再次确认：上周上证指数 +0.34%、日均成交 1.96 万亿元且较前一周放量，即便创业板指 -3.68%，多数机构仍将当前位置视为震荡整固而非新一轮下行。</li>
+          <li>AI 主线由海外映射转向国产验证：DeepInfer 昇腾部署、摩尔线程 2 万卡交付与字节表态国产卡支撑大规模训练，国产算力成为科技内部的相对确定性方向。</li>
+          <li>海外流动性边际缓和：非农大幅低于预期后，市场维持 12 月加息 25bp 的基准判断但削减 2027 年激进紧缩押注，10 年期美债回落至 5% 附近。</li>
+          <li>均衡与防御是共同底色：红利底仓、低位消费、公用事业与金融被多家机构同时提及，科技仓位强调降波、聚焦龙头与订单可验证。</li>
+        </ul>
+      </div>
+      <div class="cd-box div">
+        <h3>分歧</h3>
+        <ul>
+          <li><b>反弹性质：</b>华泰证券、中信证券认为高斜率阶段已过、进入震荡整固；招商证券、中信建投则认为政策定调与跨年资金安排共振下，跨年预热行情仍可期待。</li>
+          <li><b>AI 仓位是否出清：</b>高盛与中信证券认为调整前置、风险出清接近尾声；中信证券同时提示持仓仍高，「不要轻易抄底科技」一文认为英伟达调查明朗前应观望。</li>
+          <li><b>国产算力持续性：</b>国泰海通与富国基金看重产业闭环验证；郁见投资提示资金可能进一步向昇腾链集中后集中兑现，单一主线难以支撑板块持续行情。</li>
+          <li><b>债市节奏：</b>国泰海通固收认为年末最后一周才是配置力量释放窗口；郁言债市强调负债端、大行卖长与信用风险尚未出清；业谈债市则认为短端资金结构已改善。</li>
+          <li><b>加密资产冲击的性质：</b>表舅视资金外溢为黄金利好；贝叶斯之美与白馥说强调底层信任和治理难题是长期悬置风险；口罩哥认为两大实验室澄清后市场会逐步回暖。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑤ 原始素材清单 -->
+  <section>
+    <h2><span class="idx">⑤</span>原始素材清单<span class="sub">MCP 同步日期：2026-12-07</span></h2>
+    <div class="att">
+      <table>
+        <tr><th>素材</th><th>市场日期</th><th>状态</th></tr>
+        <tr><td>大V知识库（MCP / 松粿文档库）</td><td>2026-12-07 同步</td><td class="ok">标题命中 137 篇，正文可读 135 篇</td></tr>
+        <tr><td>富国基金（MCP / 松粿文档库）</td><td>2026-12-07 同步</td><td class="ok">标题命中 1 篇，正文可读 1 篇</td></tr>
+        <tr><td>读取超时 / 未纳入</td><td>—</td><td>2 篇 read_document 超时跳过；可读文档中剔除时政突发、天气民生、八卦随笔、课程宣传、纯技术科普与正文过短等 60 余篇</td></tr>
+      </table>
+      <div class="note">
+        <b>数据源说明：</b>本期唯一素材来源为富国文档库 MCP（松粿文档库），读取「大V知识库」与「富国基金」中标题以 2026-12-06 开头的文档；共命中 138 篇，其中 136 篇正文可读并纳入筛选，2 篇因读取超时跳过。报告内市场事实集中在 11/30—12/4 交易周及 12/6 周末消息，市场日期统一标注为 2026-12-06。
+        <br><b>正文仅标题或短语、无法分析（在统计中列为未纳入）：</b>口罩哥研报60秒《全都给我准备好》《召唤大料听证会？》《能开model3就满足了…》《Anthropic就是个卖杀毒软件的》《做T了 两个不要脸的》《靴子落地》等。
+        <br><b>剔除篇目（非直接投资市场内容、宣传推广或纯技术科普，未进入报告）：</b><br>
+        · 中国基金报/中国证券报《孟庆丰，被查》系列、《莫斯科遭大规模袭击》《伊朗边境全面战备》《使馆紧急提醒》《气象预警》《MH370 重启搜寻》《核动力破冰船下水》——时政、军事与社会新闻<br>
+        · 白馥说《十五张图了解巴菲特的一生》、invest wallstreet《纽约时报：巴菲特风流成性的花花公子生活》《科技大佬的公关策略》《特斯拉股东大会全文》、孤独大脑《复利的 10 个关键命题》——人物传记、公关八卦与方法论随笔<br>
+        · 芯联汇《STI 浅沟槽隔离技术》《先进 MOS 器件技术》《先进封装技术》《硅电容技术》《存算一体技术》《SoC 片上互连》——纯技术报告与知识星球推广<br>
+        · 张妈下午茶《又能省钱了，每年2040元+》、银行螺丝钉《每日钉一下》、OpenMCP《AutoClip》——产品营销、课程推广与工具介绍<br>
+        · 中国证券报《重要数据，即将发布！下周财经大事一览》——正文仅有图片与推荐链接，无法提取事实。
+      </div>
+      <p style="margin-top:12px;font-size:12.5px;color:var(--sub)">MCP 同步日期：2026-12-07｜来源：富国文档库 MCP（松粿文档库）· 大V知识库 / 富国基金｜市场日期为同步日前一天（2026-12-06，周一）。</p>
+    </div>
+  </section>
+
+  <div class="foot">本报告由自动化任务每日生成 · 数据来源为公开自媒体观点聚合，仅供研究参考，不构成投资建议</div>
+
+</div>
+
+
+<noscript><style>.vpanel{display:block!important}.vtab-bar{display:none}</style></noscript>
+<script>
+(function(){
+  var bar=document.getElementById('vtab-bar');
+  if(!bar)return;
+  var tabs=bar.querySelectorAll('.vtab');
+  function activate(id){
+    tabs.forEach(function(t){t.classList.toggle('active', t.getAttribute('data-tab')===id);});
+    document.querySelectorAll('.vpanel').forEach(function(p){p.classList.toggle('active', p.id===id);});
+    try{localStorage.setItem('md-vtab-active', id);}catch(e){}
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){activate(t.getAttribute('data-tab'));});
+  });
+  var saved=null;
+  try{saved=localStorage.getItem('md-vtab-active');}catch(e){}
+  var valid=saved && document.getElementById(saved);
+  activate(valid?saved:tabs[0].getAttribute('data-tab'));
+})();
+</script>
+</body>
+</html>

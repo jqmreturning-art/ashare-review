@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A股收盘主线与情绪复盘 2026-12-09</title>
+<style>
+:root{
+  --red:#ff4757;--up:#ff4757;--green:#00d4aa;--dn:#00d4aa;--flat:#b9c0cc;
+  --bg:#f4f6fa;--card:#ffffff;--line:#e3e8f0;
+  --txt:#1f2937;--sub:#6b7280;--muted:#9ca3af;
+  --blue:#1d4ed8;--blue-l:#eef2ff;--purple:#6d28d9;--purple-l:#f5f3ff;
+  --amber:#d97706;--amber-l:#fef3c7;--green-l:#ecfdf5;--green-d:#059669;
+  --grad:linear-gradient(135deg,#1e3a8a,#4f46e5 60%,#7c3aed);
+  --radius:14px;--radius-s:10px;
+  --shadow:0 1px 3px rgba(16,24,40,.05);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;max-width:1000px;margin:0 auto;padding:0 20px 60px}
+/* 页头 banner（统一渐变）*/
+header{background:var(--grad);color:#fff;margin:0 -20px;padding:30px 24px 26px;border-radius:0 0 24px 24px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px}
+.hd-tag{font-size:12px;letter-spacing:2px;opacity:.85;background:rgba(255,255,255,.15);display:inline-block;padding:4px 12px;border-radius:20px;margin-bottom:12px}
+header h1{font-size:26px;font-weight:700;letter-spacing:1px}
+header .date{font-size:13px;opacity:.9;margin-top:6px}
+.temp-badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:10px 20px;text-align:center;backdrop-filter:blur(4px)}
+.temp-num{font-size:32px;font-weight:700;line-height:1.1}
+.temp-lbl{font-size:12px;opacity:.9;margin-top:2px}
+/* 定性 verdict（渐变蓝紫呼应 banner）*/
+.verdict{background:var(--grad);color:#fff;border-radius:var(--radius);padding:18px 22px;margin:18px 0 20px;text-align:center;box-shadow:var(--shadow)}
+.verdict .label{font-size:12px;color:rgba(255,255,255,.8);text-transform:uppercase;letter-spacing:1px}
+.verdict .text{font-size:18px;font-weight:700;margin-top:4px}
+.verdict .tag{display:inline-block;padding:2px 12px;border-radius:20px;font-size:13px;font-weight:600;margin-left:8px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.tag-hot{background:#fee2e2;color:#dc2626}
+.tag-warn{background:var(--amber-l);color:#b45309}
+.section-title{font-size:14px;font-weight:700;color:var(--sub);margin:20px 0 10px;padding-left:8px;border-left:3px solid var(--blue)}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:8px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 12px;text-align:center;box-shadow:var(--shadow)}
+.kpi .val{font-size:28px;font-weight:800;line-height:1.2}
+.kpi .lbl{font-size:11px;color:var(--sub);margin-top:4px}
+.kpi .sub{font-size:10px;color:var(--sub);margin-top:2px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+.card h3{font-size:13px;font-weight:700;margin-bottom:12px;color:var(--txt)}
+.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:12px}
+.bar-row .name{width:90px;text-align:right;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-row .bar-wrap{flex:1;height:18px;background:#f5f5f5;border-radius:4px;overflow:hidden;position:relative}
+.bar-fill{height:100%;border-radius:4px;transition:width .6s ease}
+.bar-fill.up{background:var(--red)}
+.bar-fill.dn{background:var(--green)}
+.bar-fill.flat{background:var(--flat)}
+.bar-row .pct{width:60px;font-size:11px;font-weight:600;flex-shrink:0}
+.pct.up{color:var(--red)}.pct.dn{color:var(--green)}.pct.flat{color:var(--sub)}
+.idx-row{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13px}
+.idx-row .idx-name{width:80px;font-weight:600}
+.idx-row .idx-price{width:80px;color:var(--sub);font-size:12px}
+.idx-row .bar-wrap{flex:1;height:22px;background:#f5f5f5;border-radius:4px;overflow:hidden;position:relative}
+.idx-row .bar-fill{display:flex;align-items:center;justify-content:flex-end;padding-right:6px;color:#fff;font-size:11px;font-weight:600}
+.idx-row .pct{width:60px;font-weight:700;font-size:12px}
+.sector-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-s);padding:12px}
+.mini-card h4{font-size:12px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:4px}
+.mini-card .item{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid #f0f0f0;font-size:12px}
+.mini-card .item:last-child{border-bottom:none}
+.mini-card .item .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini-card .item .vl{font-weight:600;margin-left:8px;flex-shrink:0}
+.mini-card .item .lead{font-size:10px;color:var(--sub);margin-left:4px}
+.temp-section{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center}
+.temp-gauge{position:relative;width:200px;height:120px;margin:0 auto}
+.temp-info{flex:1}
+.temp-info .temp-val{font-size:48px;font-weight:900;color:var(--red);line-height:1}
+.temp-info .temp-label{font-size:14px;font-weight:700;margin-top:4px}
+.temp-info .temp-trend{font-size:12px;color:var(--sub);margin-top:6px}
+.breadth-bar{display:flex;height:24px;border-radius:6px;overflow:hidden;margin:8px 0}
+.breadth-bar .seg-up{background:var(--red)}
+.breadth-bar .seg-flat{background:var(--flat)}
+.breadth-bar .seg-dn{background:var(--green)}
+.breadth-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--sub)}
+.ladder{display:flex;flex-direction:column;gap:6px;padding:8px 0}
+.ladder-row{display:flex;align-items:center;gap:8px;font-size:12px}
+.ladder-row .lvl{width:60px;font-weight:700;text-align:center;padding:2px 6px;border-radius:4px;color:#fff;font-size:11px}
+.ladder-row .lvl-5{background:#dc2626}
+.ladder-row .lvl-4{background:#ea580c}
+.ladder-row .lvl-3{background:#f59e0b}
+.ladder-row .lvl-2{background:#10b981}
+.ladder-row .stocks{flex:1;display:flex;flex-wrap:wrap;gap:4px}
+.ladder-row .stock-tag{background:var(--blue-l);color:var(--blue);padding:2px 8px;border-radius:10px;font-size:11px}
+.ladder-row .stock-tag.hot{background:#fee2e2;color:#dc2626;font-weight:600}
+.judgment-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.j-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);border-left:4px solid var(--blue)}
+.j-card.strong{border-left-color:var(--red)}
+.j-card.weak{border-left-color:var(--green)}
+.j-card.risk{border-left-color:var(--amber)}
+.j-card.alive{border-left-color:var(--green-d)}
+.j-card h4{font-size:13px;font-weight:700;margin-bottom:8px}
+.j-card .desc{font-size:12px;color:var(--sub);line-height:1.5}
+.j-card .tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:10px;font-weight:600;margin-top:6px}
+.observe{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin-top:8px}
+.observe ul{list-style:none;padding-left:0}
+.observe li{padding:6px 0;font-size:13px;border-bottom:1px solid #f5f5f5;display:flex;align-items:flex-start;gap:8px}
+.observe li:last-child{border-bottom:none}
+.observe li::before{content:"\\25B8";color:var(--blue);font-weight:700;flex-shrink:0}
+.footer{background:#f9fafb;border:1px solid var(--line);border-radius:12px;padding:14px 20px;font-size:12px;color:var(--muted);margin-top:20px;line-height:1.8;text-align:left}
+.footer p{margin:2px 0}
+.flow-val{color:var(--red);font-weight:600}
+@media(max-width:760px){
+  .kpi-row,.grid-2,.sector-grid,.judgment-grid{grid-template-columns:1fr}
+  .temp-section{grid-template-columns:1fr}
+  header{flex-direction:column;align-items:flex-start}
+}
+
+
+.idx-row .bar-wrap::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:#cbd5e1}
+.idx-row .bar-fill.up{left:50%;justify-content:flex-start;border-radius:0 4px 4px 0}
+.idx-row .bar-fill.dn{right:50%;justify-content:flex-end;border-radius:4px 0 0 4px}
+
+</style>
+</head>
+<body>
+<header>
+<div>
+<span class="hd-tag">ASHARE MARKET REVIEW</span>
+<h1>A股收盘主线与情绪复盘</h1>
+<div class="date">2026-12-09 星期三 · 收盘静态快照</div>
+</div>
+<div class="temp-badge">
+<div class="temp-num">36<span style="font-size:16px">°C</span></div>
+<div class="temp-lbl">情绪温度 · 偏弱</div>
+</div>
+</header>
+
+<div class="verdict">
+<div class="text">缩量普跌·广度18%·量子科技旅游酒店逆势·华为链退潮·龙头3涨7跌——今日上证3635.07 -0.12%、创业板指2304.29 -1.35%、科创50 1381.00 +1.09%（两绿一红、科创独红），成交14308.9亿（约1.43万亿、较昨1.57万亿缩量约1373亿）、红盘率18%（1024涨/4463跌/95平、较昨94%大幅回落）、跌停9家（脚本口径、媒体口径11家）；财联社收盘涨停53只（不含ST，脚本统计53只）、封板率72%（21股封板未遂）、连板15只、三连板及以上5只、晋级率38.46%（财联社连板股分析官方口径，午盘31涨停/9连板/55%已剔除）；累计高度电科网安8天6板、神州信息9天5板，纯连板最高长虹美菱4连板；信息安全+4.13%/酒店旅游+0.83%/酿酒+0.69%逆势，华为概念-2.20%退潮；AI 17赛道3涨14跌、龙头3涨7跌（海光信息+5.72%领涨）<span class="tag" style="background:#fee2e2;color:#dc2626">偏弱</span></div></div>
+<div class="section-title">一、情绪四指标</div>
+<div class="kpi-row">
+<div class="kpi"><div class="val">53</div><div class="lbl">涨停家数</div><div class="sub">财联社收盘口径（不含ST；脚本统计53只、含ST53只，较昨108只减少55只）</div></div>
+<div class="kpi"><div class="val">72%</div><div class="lbl">封板率</div><div class="sub">收盘口径（21只封板未遂，较昨81%回落9个百分点）</div></div>
+<div class="kpi"><div class="val">15</div><div class="lbl">连板股总数</div><div class="sub">财联社收盘连板15只（较昨13只增加2只）；三连板及以上5只、纯连板最高4板</div></div>
+<div class="kpi"><div class="val">38.46%</div><div class="lbl">连板晋级率</div><div class="sub">财联社连板股分析官方口径：上一交易日13只连板中5只晋级</div></div>
+</div>
+<div class="section-title">二、情绪温度计与市场广度</div>
+<div class="card">
+<div class="temp-section">
+<div class="temp-gauge"><svg width="200" height="120" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#00d4aa"/><stop offset="0.5" stop-color="#ffa502"/><stop offset="1" stop-color="#ff4757"/>
+</linearGradient></defs>
+<path d="M12,110 A88,88 0 0 1 188,110" fill="none" stroke="#eef0f5" stroke-width="14" stroke-linecap="round"/>
+<path d="M12,110 A88,88 0 0 1 188,110" fill="none" stroke="url(#gg)" stroke-width="14" stroke-linecap="round" stroke-dasharray="552.9" stroke-dashoffset="353.9"/>
+<line x1="100" y1="110" x2="62.5" y2="30.4" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+<circle cx="100" cy="110" r="6" fill="#1f2937"/>
+</svg></div>
+<div class="temp-info">
+<div class="temp-val">36°C</div>
+<div class="temp-label">偏弱 · 红盘18%、涨停53只、封板率72%、跌停9家，上证-0.12%/创业板-1.35%/科创50+1.09%（两绿一红），缩量普跌、广度冰点、题材局部抱团</div>
+<div class="temp-trend">连板股15只（较昨13只增加2只）、晋级率38.46%（财联社连板股分析官方数字，上一交易日13只连板5只晋级）、封板率72%（收盘，21股封板未遂、较昨81%回落9个百分点）；广度急剧收缩——红盘率18%（1024涨/4463跌/95平，较昨94%大幅回落）、涨停53只（财联社收盘，脚本统计53只、含ST53只；昨108只）、跌停9家（脚本口径、媒体11家，较昨4家增加）；指数缩量分化——上证3635.07 -0.12%/创业板指2304.29 -1.35%/科创50 1381.00 +1.09%（科创独红），成交14308.9亿（约1.43万亿、较昨1.57万亿缩量约1373亿）；量子科技受 Anthropic 限制AI工具破解加密算法的消息催化午后爆发（信息安全概念+4.13%、飞天诚信20CM涨停、电科网安8天6板/长虹美菱4连板），旅游酒店在免签政策延长至2028年末的支撑下延续强势（西安饮食6天4板、西藏旅游/华天酒店/峨眉山A涨停）；华为概念大面积退潮（-2.20%，深圳华强/华映科技/四川长虹跌停）；AI 17赛道3涨14跌（AI算力芯片+1.19%/半导体设备+0.57%/AI手机+0.39%收红，华为算力-3.35%/PCB-2.80%领跌）、龙头3涨7跌（海光信息+5.72%/寒武纪+3.03%/中芯国际+1.24%逆势）；呈「缩量普跌、广度冰点、局部抱团、华为链退潮」格局。</div></div></div></div>
+<div class="breadth-bar"></div>
+</div>
+</div>
+<div class="breadth-bar">
+<div class="seg-up" style="width:18%"></div>
+<div class="seg-flat" style="width:1.7%"></div>
+<div class="seg-dn" style="width:80%"></div>
+</div>
+<div class="breadth-labels"><span>红盘 1024 家（18%）</span><span>平 95</span><span>绿盘 4463 家（80%）</span></div>
+<div class="flow-val" style="margin-top:8px;font-size:12px">两市成交额 1.43 万亿元 · 跌停 9 家</div>
+</div>
+
+<div class="section-title">三、指数表现（双向）</div>
+<div class="card">
+<div class="idx-row">
+<span class="idx-name">上证指数</span>
+<span class="idx-price">3635.07</span>
+<div class="bar-wrap"><div class="bar-fill dn" style="width:2.0%"></div></div>
+<span class="pct dn">-0.12%</span>
+</div>
+<div class="idx-row">
+<span class="idx-name">创业板指</span>
+<span class="idx-price">2304.29</span>
+<div class="bar-wrap"><div class="bar-fill dn" style="width:22.5%"></div></div>
+<span class="pct dn">-1.35%</span>
+</div>
+<div class="idx-row">
+<span class="idx-name">科创50</span>
+<span class="idx-price">1381.00</span>
+<div class="bar-wrap"><div class="bar-fill up" style="width:18.2%"></div></div>
+<span class="pct up">+1.09%</span>
+</div>
+<div style="font-size:11px;color:var(--sub);margin-top:6px">注：0点居中，红（右）为涨、绿（左）为跌；上证 3635.07 -0.12% / 创业板指 2304.29 -1.35% / 科创50 1381.00 +1.09%（两绿一红、科创独红），两市成交14308.9亿（约1.43万亿、较上一交易日1.57万亿缩量约1373亿）、红盘率18%（1024涨/4463跌/95平）、涨停53只（财联社收盘、封板率72%）、跌停9家；红盘率为脚本全市场口径；行业端陶瓷行业+2.96%/酒店旅游+0.83%/酿酒行业+0.69%/船舶制造+0.56%居前，造纸行业-2.37%/家具行业-2.26%/供水供气-2.24%/商业百货-2.19%垫底；概念端信息安全+4.13%/奢侈品+1.08%/可燃冰+1.04%/电子支付+1.01%居前，水域改革-2.87%/鸿蒙概念-2.28%/华为概念-2.20%/大飞机-1.95%垫底；17赛道3涨14跌、龙头3涨7跌，AI算力芯片+1.19%逆势领先，华为算力-3.35%/PCB-2.80%领跌；涨停53只、封板率72%、连板15只、晋级率38.46%（财联社官方），缩量普跌、广度冰点、题材局部抱团。</div></div>
+<div class="section-title">四、板块强弱</div>
+<div class="sector-grid">
+<div class="mini-card"><h4>🔴 行业涨幅前四</h4><div class="item"><span class="nm">陶瓷行业</span><span class="vl up">+2.96%</span></div><div class="item"><span class="nm">酒店旅游</span><span class="vl up">+0.83%</span></div><div class="item"><span class="nm">酿酒行业</span><span class="vl up">+0.69%</span></div><div class="item"><span class="nm">船舶制造</span><span class="vl up">+0.56%</span></div></div>
+<div class="mini-card"><h4>🟣 概念涨幅前四</h4><div class="item"><span class="nm">信息安全</span><span class="vl up">+4.13%</span></div><div class="item"><span class="nm">奢侈品</span><span class="vl up">+1.08%</span></div><div class="item"><span class="nm">可燃冰</span><span class="vl up">+1.04%</span></div><div class="item"><span class="nm">电子支付</span><span class="vl up">+1.01%</span></div></div>
+<div class="mini-card"><h4>💰 概念成交额前四</h4><div class="item"><span class="nm">基金重仓</span><span class="vl">770.4亿<span class="lead">*ST启环(10.17)</span></span></div><div class="item"><span class="nm">保险重仓</span><span class="vl">753.0亿<span class="lead">好当家(10.06)</span></span></div><div class="item"><span class="nm">融资融券</span><span class="vl">613.1亿<span class="lead">ST洲际(2.73)</span></span></div><div class="item"><span class="nm">含H股</span><span class="vl">579.4亿<span class="lead">中集集团(3.13)</span></span></div></div>
+<div class="mini-card"><h4>🟢 跌幅居前</h4><div class="item"><span class="nm">造纸行业</span><span class="vl dn">-2.37%</span></div><div class="item"><span class="nm">家具行业</span><span class="vl dn">-2.26%</span></div><div class="item"><span class="nm">供水供气</span><span class="vl dn">-2.24%</span></div><div class="item"><span class="nm">商业百货</span><span class="vl dn">-2.19%</span></div></div>
+</div>
+
+<div class="section-title">五、涨停梯队（财联社收盘口径）</div>
+<div class="card">
+<svg width="100%" viewBox="0 0 680 218" xmlns="http://www.w3.org/2000/svg">
+<rect x="20" y="16" width="92" height="22" rx="5" fill="#dc2626"/>
+<text x="66" y="32" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">累计最高 电科网安8天6板</text>
+<text x="124" y="32" fill="#1f2937" font-size="13">量子科技电科网安8天6板、神州信息9天5板，纯连板最高长虹美菱4连板</text>
+<rect x="20" y="52" width="92" height="22" rx="5" fill="#ea580c"/>
+<text x="66" y="68" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">连板总数 15只</text>
+<text x="124" y="68" fill="#1f2937" font-size="13">财联社收盘连板15只、三连板及以上5只、晋级率38.46%（连板股分析官方口径）</text>
+<rect x="20" y="88" width="92" height="22" rx="5" fill="#f59e0b"/>
+<text x="66" y="104" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">量子科技·旅游酒店逆势</text>
+<text x="124" y="104" fill="#1f2937" font-size="13">信息安全概念+4.13%/酒店旅游+0.83%/酿酒+0.69%，西安饮食6天4板、飞天诚信20CM涨停</text>
+<rect x="20" y="124" width="92" height="22" rx="5" fill="#10b981"/>
+<text x="66" y="140" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">缩量普跌·广度18%</text>
+<text x="124" y="140" fill="#1f2937" font-size="13">涨停53只、封板率72%（21股封板未遂）、红盘18%（较昨94%骤降）、跌停9家</text>
+</svg>
+<div style="font-size:12px;color:var(--sub);margin-top:6px">涨停 53 家（财联社收盘口径，不含ST、退市股；脚本统计53家、含ST53家）/ 封板率 72%（21股封板未遂）/ 连板股 15 只 / 三连板及以上 5 只 / 晋级率 38.46%（财联社连板股分析官方口径）/ 跌停 9 家（脚本口径、媒体口径11家）。数据来源：财联社 12/9 收盘涨停分析（15:21）与连板股分析（16:14），非午盘口径（午盘31涨停/9连板/55%已剔除）；连板梯队：累计高度电科网安8天6板、神州信息9天5板、博菲电气5天4板、西安饮食6天4板，纯连板最高长虹美菱4连板，星光股份7天4板，三连板及以上5只、2连板10只。财联社连板分析指出：华为概念大面积退潮（深圳华强/华映科技/四川长虹跌停、华胜天成/拓维信息跌超4%），量子科技午后获热钱流入（电科网安/长虹美菱回封、大唐电信/中国长城/浙江东方反包涨停），大消费局部活跃（西安饮食一字3连板、会稽山放量3连板、好当家2连板、峨眉山A/华天酒店/西藏旅游涨停）。较上一交易日（12/8：108涨停/封板率81%/13连板/约40%晋级推算/4跌停/红盘94%/成交1.57万亿）涨停减少55只、封板率回落9个百分点、连板增加2只、跌停增加5家、红盘率由94%骤降至18%、成交缩量约1373亿，呈「缩量普跌、广度冰点、局部抱团、高度尚存」形态。</div></div>
+</div>
+<div class="section-title">六、主线研判</div>
+<div class="judgment-grid">
+<div class="j-card strong"><h4>量子科技·旅游酒店逆势·信息安全居首</h4><div class="desc">量子科技午后爆发——信息安全概念+4.13%居概念榜首，飞天诚信20CM涨停，电科网安8天6板（5连板）与长虹美菱4连板双双回封，神州信息9天5板、星光股份7天4板，大唐电信/中国长城/浙江东方反包涨停；消息面 Anthropic 12/9 宣布禁止旗下AI工具用于破解现实世界加密算法，后量子密码与网安方向获催化；旅游酒店延续强势——酒店旅游行业+0.83%、酿酒+0.69%，西安饮食6天4板、西藏旅游/华天酒店/峨眉山A涨停，单方面免签政策延长至2028年末提供中长期支撑</div><span class="tag" style="background:#fee2e2;color:#dc2626">量子科技·旅游酒店逆势·信息安全居首</span></div><div class="j-card weak"><h4>缩量普跌·广度冰点·权重与题材同步降温</h4><div class="desc">上证3635.07 -0.12%、创业板指2304.29 -1.35%、科创50 1381.00 +1.09%（两绿一红、科创独红），成交14308.9亿（约1.43万亿、较昨1.57万亿缩量约1373亿）；红盘率18%（1024涨/4463跌/95平，较昨94%大幅回落），跌停9家（较昨4家增加）；昨日领涨的大飞机概念-1.95%、家电行业-1.56%、造纸行业-2.37%居跌幅前列，零售/农业/房地产同步走弱；广度骤降与成交缩量并存，反弹后的第一轮回踩</div><span class="tag" style="background:#ecfdf5;color:#059669">缩量普跌·广度冰点·权重与题材同步降温</span></div><div class="j-card risk"><h4>华为链退潮·高位分歧·中期结构未修复</h4><div class="desc">财联社收涨停53只（较昨108只腰斩）、封板率72%（21股封板未遂、较昨81%回落9个百分点）、连板15只（较昨13只增加2只）、晋级率38.46%（财联社官方口径）；华为概念大面积退潮（深圳华强/华映科技/四川长虹跌停，华胜天成/拓维信息跌超4%），新浪华为概念-2.20%/鸿蒙概念-2.28%，自建华为算力赛道-3.35%（20日仍+45.43%、PE 275.8x）；AI 17赛道3涨14跌、龙头3涨7跌，6核心20日仅2正4负（PCB-11.21%/液冷-8.08%/CPO-5.61%），局部题材活跃不等于中期结构修复</div><span class="tag" style="background:#fef3c7;color:#b45309">华为链退潮·高位分歧·中期结构未修复</span></div><div class="j-card alive"><h4>连板15只·晋级率38.46%·局部题材仍有高度</h4><div class="desc">短线情绪并未全面瓦解——涨停53只但连板股增至15只（三连板及以上5只）、晋级率38.46%（财联社连板股分析官方数字，上一交易日13只连板中5只晋级）、封板率72%，累计高度电科网安8天6板/神州信息9天5板，纯连板最高长虹美菱4连板；量子科技与旅游酒店形成局部抱团，国产算力芯片（摩尔线程盘中涨超10%、海光信息+5.72%）逆势活跃；但广度仅18%、成交缩量约1373亿，题材承接范围有限，需观察缩量回踩后能否重新放量</div><span class="tag" style="background:#ecfdf5;color:#059669">连板15只·晋级率38.46%·局部题材仍有高度</span></div>
+</div>
+
+<div class="section-title">七、明日观察锚</div>
+<div class="observe">
+<ul>
+<li>缩量普跌与广度冰点——上证3635.07（-0.12%）/创业板指2304.29（-1.35%）/科创50 1381.00（+1.09%，独红），成交14308.9亿（约1.43万亿、较昨1.57万亿缩量约1373亿），红盘率18%（1024涨/4463跌/95平、较昨94%骤降）、跌停9家（昨4家）；关注缩量回踩后广度能否修复、成交能否重新放大</li>
+<li>连板15只但高度分化——涨停53只（财联社收盘，脚本统计53只）、封板率72%（21股封板未遂）、连板15只（昨13只）、三连板及以上5只、晋级率38.46%（财联社官方口径）；累计高度电科网安8天6板/神州信息9天5板、纯连板最高长虹美菱4连板；关注量子科技高标能否延续、断板负反馈是否扩散</li>
+<li>量子科技与网安催化——Anthropic 12/9 宣布禁止旗下AI工具用于破解现实世界加密算法，后量子密码方向获催化；信息安全概念+4.13%居首，飞天诚信20CM涨停，电科网安/长虹美菱/神州信息/大唐电信/中国长城/浙江东方等批量涨停；关注题材从事件驱动向订单与业绩的转化</li>
+<li>旅游酒店与免签政策——中国将对法国等49国单方面免签政策延长至2028年12月31日，入境旅游迎中长期利好；酒店旅游行业+0.83%、酿酒行业+0.69%，西安饮食6天4板、西藏旅游/华天酒店/峨眉山A涨停；关注客流数据兑现与板块轮动节奏</li>
+<li>国产算力芯片与华为链背离——算力芯片概念盘中回升，摩尔线程涨超10%（公司称已交付多个万卡级集群、拟推「花港」架构全功能GPU），海光信息+5.72%/寒武纪+3.03%/中芯国际+1.24%逆势走强；华为概念-2.20%/鸿蒙概念-2.28%，深圳华强/华映科技/四川长虹跌停；AI 17赛道3涨14跌、龙头3涨7跌，关注国产算力链能否独立于华为链走出持续性</li>
+<div class="footer">
+<p><b>数据口径：</b>行情、K线与全市场/板块数据来自新浪财经 + 腾讯自选股（fetch_sina_tx.py，收盘静态快照；东财 push2 当日探测 get=000 仍不可达，故未采用 fetch_em.py，主力资金降为「成交额」口径、无正负，net_5d/net_20d 不可用）；涨停/封板率/连板数据采用<b>财联社收盘口径</b>（12/9 收盘涨停分析 15:21 与连板股分析 16:14；午盘31涨停/9连板/55%已剔除），晋级率38.46%为财联社官方口径。17 个 AI 细分赛道为自建成分股等权指数。</p>
+<p><b>非投资建议：</b>本报告为收盘数据复盘，仅供研究参考，不构成任何投资建议或买卖依据。市场有风险，决策需谨慎。</p>
+</div>
+</body>
+</html>

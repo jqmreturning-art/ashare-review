@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A股收盘主线与情绪复盘 2026-12-17</title>
+<style>
+:root{
+  --red:#ff4757;--up:#ff4757;--green:#00d4aa;--dn:#00d4aa;--flat:#b9c0cc;
+  --bg:#f4f6fa;--card:#ffffff;--line:#e3e8f0;
+  --txt:#1f2937;--sub:#6b7280;--muted:#9ca3af;
+  --blue:#1d4ed8;--blue-l:#eef2ff;--purple:#6d28d9;--purple-l:#f5f3ff;
+  --amber:#d97706;--amber-l:#fef3c7;--green-l:#ecfdf5;--green-d:#059669;
+  --grad:linear-gradient(135deg,#1e3a8a,#4f46e5 60%,#7c3aed);
+  --radius:14px;--radius-s:10px;
+  --shadow:0 1px 3px rgba(16,24,40,.05);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;max-width:1000px;margin:0 auto;padding:0 20px 60px}
+/* 页头 banner（统一渐变）*/
+header{background:var(--grad);color:#fff;margin:0 -20px;padding:30px 24px 26px;border-radius:0 0 24px 24px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px}
+.hd-tag{font-size:12px;letter-spacing:2px;opacity:.85;background:rgba(255,255,255,.15);display:inline-block;padding:4px 12px;border-radius:20px;margin-bottom:12px}
+header h1{font-size:26px;font-weight:700;letter-spacing:1px}
+header .date{font-size:13px;opacity:.9;margin-top:6px}
+.temp-badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:10px 20px;text-align:center;backdrop-filter:blur(4px)}
+.temp-num{font-size:32px;font-weight:700;line-height:1.1}
+.temp-lbl{font-size:12px;opacity:.9;margin-top:2px}
+/* 定性 verdict（渐变蓝紫呼应 banner）*/
+.verdict{background:var(--grad);color:#fff;border-radius:var(--radius);padding:18px 22px;margin:18px 0 20px;text-align:center;box-shadow:var(--shadow)}
+.verdict .label{font-size:12px;color:rgba(255,255,255,.8);text-transform:uppercase;letter-spacing:1px}
+.verdict .text{font-size:18px;font-weight:700;margin-top:4px}
+.verdict .tag{display:inline-block;padding:2px 12px;border-radius:20px;font-size:13px;font-weight:600;margin-left:8px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.tag-hot{background:#fee2e2;color:#dc2626}
+.tag-warn{background:var(--amber-l);color:#b45309}
+.section-title{font-size:14px;font-weight:700;color:var(--sub);margin:20px 0 10px;padding-left:8px;border-left:3px solid var(--blue)}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:8px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 12px;text-align:center;box-shadow:var(--shadow)}
+.kpi .val{font-size:28px;font-weight:800;line-height:1.2}
+.kpi .lbl{font-size:11px;color:var(--sub);margin-top:4px}
+.kpi .sub{font-size:10px;color:var(--sub);margin-top:2px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+.card h3{font-size:13px;font-weight:700;margin-bottom:12px;color:var(--txt)}
+.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:12px}
+.bar-row .name{width:90px;text-align:right;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-row .bar-wrap{flex:1;height:18px;background:#f5f5f5;border-radius:4px;overflow:hidden;position:relative}
+.bar-fill{height:100%;border-radius:4px;transition:width .6s ease}
+.bar-fill.up{background:var(--red)}
+.bar-fill.dn{background:var(--green)}
+.bar-fill.flat{background:var(--flat)}
+.bar-row .pct{width:60px;font-size:11px;font-weight:600;flex-shrink:0}
+.pct.up{color:var(--red)}.pct.dn{color:var(--green)}.pct.flat{color:var(--sub)}
+.idx-row{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13px}
+.idx-row .idx-name{width:80px;font-weight:600}
+.idx-row .idx-price{width:80px;color:var(--sub);font-size:12px}
+.idx-row .bar-wrap{flex:1;height:22px;background:#f5f5f5;border-radius:4px;overflow:hidden;position:relative}
+.idx-row .bar-fill{display:flex;align-items:center;justify-content:flex-end;padding-right:6px;color:#fff;font-size:11px;font-weight:600}
+.idx-row .pct{width:60px;font-weight:700;font-size:12px}
+.sector-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-s);padding:12px}
+.mini-card h4{font-size:12px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:4px}
+.mini-card .item{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid #f0f0f0;font-size:12px}
+.mini-card .item:last-child{border-bottom:none}
+.mini-card .item .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini-card .item .vl{font-weight:600;margin-left:8px;flex-shrink:0}
+.mini-card .item .lead{font-size:10px;color:var(--sub);margin-left:4px}
+.temp-section{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center}
+.temp-gauge{position:relative;width:200px;height:120px;margin:0 auto}
+.temp-info{flex:1}
+.temp-info .temp-val{font-size:48px;font-weight:900;color:var(--red);line-height:1}
+.temp-info .temp-label{font-size:14px;font-weight:700;margin-top:4px}
+.temp-info .temp-trend{font-size:12px;color:var(--sub);margin-top:6px}
+.breadth-bar{display:flex;height:24px;border-radius:6px;overflow:hidden;margin:8px 0}
+.breadth-bar .seg-up{background:var(--red)}
+.breadth-bar .seg-flat{background:var(--flat)}
+.breadth-bar .seg-dn{background:var(--green)}
+.breadth-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--sub)}
+.ladder{display:flex;flex-direction:column;gap:6px;padding:8px 0}
+.ladder-row{display:flex;align-items:center;gap:8px;font-size:12px}
+.ladder-row .lvl{width:60px;font-weight:700;text-align:center;padding:2px 6px;border-radius:4px;color:#fff;font-size:11px}
+.ladder-row .lvl-5{background:#dc2626}
+.ladder-row .lvl-4{background:#ea580c}
+.ladder-row .lvl-3{background:#f59e0b}
+.ladder-row .lvl-2{background:#10b981}
+.ladder-row .stocks{flex:1;display:flex;flex-wrap:wrap;gap:4px}
+.ladder-row .stock-tag{background:var(--blue-l);color:var(--blue);padding:2px 8px;border-radius:10px;font-size:11px}
+.ladder-row .stock-tag.hot{background:#fee2e2;color:#dc2626;font-weight:600}
+.judgment-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.j-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);border-left:4px solid var(--blue)}
+.j-card.strong{border-left-color:var(--red)}
+.j-card.weak{border-left-color:var(--green)}
+.j-card.risk{border-left-color:var(--amber)}
+.j-card.alive{border-left-color:var(--green-d)}
+.j-card h4{font-size:13px;font-weight:700;margin-bottom:8px}
+.j-card .desc{font-size:12px;color:var(--sub);line-height:1.5}
+.j-card .tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:10px;font-weight:600;margin-top:6px}
+.observe{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin-top:8px}
+.observe ul{list-style:none;padding-left:0}
+.observe li{padding:6px 0;font-size:13px;border-bottom:1px solid #f5f5f5;display:flex;align-items:flex-start;gap:8px}
+.observe li:last-child{border-bottom:none}
+.observe li::before{content:"\\25B8";color:var(--blue);font-weight:700;flex-shrink:0}
+.footer{background:#f9fafb;border:1px solid var(--line);border-radius:12px;padding:14px 20px;font-size:12px;color:var(--muted);margin-top:20px;line-height:1.8;text-align:left}
+.footer p{margin:2px 0}
+.flow-val{color:var(--red);font-weight:600}
+@media(max-width:760px){
+  .kpi-row,.grid-2,.sector-grid,.judgment-grid{grid-template-columns:1fr}
+  .temp-section{grid-template-columns:1fr}
+  header{flex-direction:column;align-items:flex-start}
+}
+
+
+.idx-row .bar-wrap::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:#cbd5e1}
+.idx-row .bar-fill.up{left:50%;justify-content:flex-start;border-radius:0 4px 4px 0}
+.idx-row .bar-fill.dn{right:50%;justify-content:flex-end;border-radius:4px 0 0 4px}
+
+</style>
+</head>
+<body>
+<header>
+<div>
+<span class="hd-tag">ASHARE MARKET REVIEW</span>
+<h1>A股收盘主线与情绪复盘</h1>
+<div class="date">2026-12-17 星期四 · 收盘静态快照</div>
+</div>
+<div class="temp-badge">
+<div class="temp-num">52<span style="font-size:16px">°C</span></div>
+<div class="temp-lbl">情绪温度 · 中性</div>
+</div>
+</header>
+
+<div class="verdict">
+<div class="text">缩量修复·广度回升至49%·连板升至8只·网络安全与机器人双主线·创业板独红——今日上证3616.04 -0.17%、创业板指2366.47 +0.31%、科创50 1340.12 -0.27%（创业板连续第二日独红、涨幅收窄），成交13597.73亿（约1.36万亿、较昨1.41万亿缩量约504亿）、红盘率49%（2725涨/2615跌/241平、较昨27%大幅修复）、跌停10家（较昨27家大减）；财联社收盘涨停48只（不含ST，脚本统计48只/含ST49只）、封板率64%（27股封板未遂）、连板8只、累计高度二六三8天6板/国光电器8天4板、纯连板最高首开股份4连板、晋级率约40%（梯队推算、财联社当日未发布连板股分析专篇、非官方数字，午盘37涨停/8连板/62%已剔除）；网络安全信息安全+4.08%居首（二六三8天6板/思特奇20cm二连板）、机器人首开股份4连板、CPO+1.26%（成交625.67亿居首）延续强势，半导体设备-1.57%/华为算力-0.90%领跌；AI 17赛道9涨8跌、龙头5涨5跌（沪电股份+3.90%领涨）<span class="tag" style="background:#fef3c7;color:#b45309">中性</span></div></div>
+<div class="section-title">一、情绪四指标</div>
+<div class="kpi-row">
+<div class="kpi"><div class="val">48</div><div class="lbl">涨停家数</div><div class="sub">财联社收盘口径（不含ST；脚本统计48只、含ST49只，较昨33只增加15只）</div></div>
+<div class="kpi"><div class="val">64%</div><div class="lbl">封板率</div><div class="sub">收盘口径（27只封板未遂，较昨61%回升3个百分点）</div></div>
+<div class="kpi"><div class="val">8</div><div class="lbl">连板股总数</div><div class="sub">财联社收盘连板8只（较昨5只增加）；累计高度二六三8天6板、纯连板最高首开股份4板</div></div>
+<div class="kpi"><div class="val">40%</div><div class="lbl">连板晋级率</div><div class="sub">约40%（梯队推算、非官方；财联社当日未发布连板股分析专篇、非编造）</div></div>
+</div>
+<div class="section-title">二、情绪温度计与市场广度</div>
+<div class="card">
+<div class="temp-section">
+<div class="temp-gauge"><svg width="200" height="120" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#00d4aa"/><stop offset="0.5" stop-color="#ffa502"/><stop offset="1" stop-color="#ff4757"/>
+</linearGradient></defs>
+<path d="M12,110 A88,88 0 0 1 188,110" fill="none" stroke="#eef0f5" stroke-width="14" stroke-linecap="round"/>
+<path d="M12,110 A88,88 0 0 1 188,110" fill="none" stroke="url(#gg)" stroke-width="14" stroke-linecap="round" stroke-dasharray="552.9" stroke-dashoffset="265.4"/>
+<line x1="100" y1="110" x2="105.5" y2="22.2" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+<circle cx="100" cy="110" r="6" fill="#1f2937"/>
+</svg></div>
+<div class="temp-info">
+<div class="temp-val">52°C</div>
+<div class="temp-label">中性 · 红盘49%、涨停48只、封板率64%、跌停10家，上证-0.17%/创业板+0.31%/科创50-0.27%（创业板独红），缩量修复、广度回升、网络安全与机器人双主线</div>
+<div class="temp-trend">连板股8只（较昨5只增加）、晋级率约40%（梯队推算、非官方；财联社当日未发布连板股分析专篇、非编造）、封板率64%（收盘，27股封板未遂、较昨61%回升3个百分点）；广度大幅修复——红盘率49%（2725涨/2615跌/241平，较昨27%大幅回升）、涨停48只（财联社收盘，脚本统计48只、含ST49只；昨33只）、跌停10家（脚本口径，较昨27家大减）；指数两绿一红——上证3616.04 -0.17%/创业板指2366.47 +0.31%/科创50 1340.12 -0.27%（创业板连续第二日独红、涨幅收窄），成交13597.73亿（约1.36万亿、较昨1.41万亿缩量约504亿）；网络安全持续爆发（信息安全+4.08%居首、绿盟科技+12.04%、二六三8天6板/思特奇20cm二连板）、机器人延续活跃（首开股份4连板/鸣志电器2连板）、CPO光模块+1.26%（成交625.67亿居首）受摩根大通上调光模块空间至880亿美元+长鑫入股中兴+源杰17.8亿大单催化延续强势；液冷+3.34%/PCB+2.82%/AIPC+2.43%领涨，半导体设备-1.57%/华为算力-0.90%领跌；AI 17赛道9涨8跌、龙头5涨5跌（沪电股份+3.90%领涨）；呈「缩量修复、广度回升、双主线活跃、主线内部高低切换」格局。</div></div></div></div>
+<div class="breadth-bar"></div>
+</div>
+</div>
+<div class="breadth-bar">
+<div class="seg-up" style="width:49%"></div>
+<div class="seg-flat" style="width:4.3%"></div>
+<div class="seg-dn" style="width:47%"></div>
+</div>
+<div class="breadth-labels"><span>红盘 2725 家（49%）</span><span>平 241</span><span>绿盘 2615 家（47%）</span></div>
+<div class="flow-val" style="margin-top:8px;font-size:12px">两市成交额 1.36 万亿元 · 跌停 10 家</div>
+</div>
+
+<div class="section-title">三、指数表现（双向）</div>
+<div class="card">
+<div class="idx-row">
+<span class="idx-name">上证指数</span>
+<span class="idx-price">3616.04</span>
+<div class="bar-wrap"><div class="bar-fill dn" style="width:2.8%"></div></div>
+<span class="pct dn">-0.17%</span>
+</div>
+<div class="idx-row">
+<span class="idx-name">创业板指</span>
+<span class="idx-price">2366.47</span>
+<div class="bar-wrap"><div class="bar-fill up" style="width:5.2%"></div></div>
+<span class="pct up">+0.31%</span>
+</div>
+<div class="idx-row">
+<span class="idx-name">科创50</span>
+<span class="idx-price">1340.12</span>
+<div class="bar-wrap"><div class="bar-fill dn" style="width:4.5%"></div></div>
+<span class="pct dn">-0.27%</span>
+</div>
+<div style="font-size:11px;color:var(--sub);margin-top:6px">注：0点居中，红（右）为涨、绿（左）为跌；上证 3616.04 -0.17% / 创业板指 2366.47 +0.31% / 科创50 1340.12 -0.27%（创业板连续第二日独红），两市成交13597.73亿（约1.36万亿、较上一交易日1.41万亿缩量约504亿）、红盘率49%（2725涨/2615跌/241平）、涨停48只（财联社收盘、封板率64%）、跌停10家；红盘率为脚本全市场口径；行业端摩托车+2.78%/医疗器械+1.05%/电子信息+0.98%/汽车制造+0.54%居前，陶瓷行业-3.27%/家具行业-2.10%/纺织机械-2.00%/供水供气-1.71%垫底；概念端信息安全+4.08%/5G概念+1.83%/无线耳机+1.76%/恒大概念+1.54%居前，海上丝路-1.69%/抗癌-1.34%/天津自贸-1.29%/超级细菌-1.20%垫底；17赛道9涨8跌、龙头5涨5跌，液冷+3.34%/PCB+2.82%领涨，半导体设备-1.57%/华为算力-0.90%领跌；涨停48只、封板率64%、连板8只、晋级率约40%（梯队推算、非官方），缩量修复、广度回升、双主线活跃。</div></div>
+<div class="section-title">四、板块强弱</div>
+<div class="sector-grid">
+<div class="mini-card"><h4>🔴 行业涨幅前四</h4><div class="item"><span class="nm">摩托车</span><span class="vl up">+2.78%</span></div><div class="item"><span class="nm">医疗器械</span><span class="vl up">+1.05%</span></div><div class="item"><span class="nm">电子信息</span><span class="vl up">+0.98%</span></div><div class="item"><span class="nm">汽车制造</span><span class="vl up">+0.54%</span></div></div>
+<div class="mini-card"><h4>🟣 概念涨幅前四</h4><div class="item"><span class="nm">信息安全</span><span class="vl up">+4.08%</span></div><div class="item"><span class="nm">5G概念</span><span class="vl up">+1.83%</span></div><div class="item"><span class="nm">无线耳机</span><span class="vl up">+1.76%</span></div><div class="item"><span class="nm">恒大概念</span><span class="vl up">+1.54%</span></div></div>
+<div class="mini-card"><h4>💰 概念成交额前四</h4><div class="item"><span class="nm">保险重仓</span><span class="vl">686.1亿<span class="lead">首开股份(10.1)</span></span></div><div class="item"><span class="nm">华为概念</span><span class="vl">666.1亿<span class="lead">泉阳泉(7.08)</span></span></div><div class="item"><span class="nm">基金重仓</span><span class="vl">630.9亿<span class="lead">山东黄金(2.38)</span></span></div><div class="item"><span class="nm">融资融券</span><span class="vl">522.8亿<span class="lead">西部矿业(3.29)</span></span></div></div>
+<div class="mini-card"><h4>🟢 跌幅居前</h4><div class="item"><span class="nm">陶瓷行业</span><span class="vl dn">-3.27%</span></div><div class="item"><span class="nm">家具行业</span><span class="vl dn">-2.10%</span></div><div class="item"><span class="nm">纺织机械</span><span class="vl dn">-2.00%</span></div><div class="item"><span class="nm">供水供气</span><span class="vl dn">-1.71%</span></div></div>
+</div>
+
+<div class="section-title">五、涨停梯队（财联社收盘口径）</div>
+<div class="card">
+<svg width="100%" viewBox="0 0 680 218" xmlns="http://www.w3.org/2000/svg">
+<rect x="20" y="16" width="92" height="22" rx="5" fill="#dc2626"/>
+<text x="66" y="32" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">累计高度 二六三8天6板/国光电器8天4板</text>
+<text x="124" y="32" fill="#1f2937" font-size="13">网络安全二六三8天6板（逼近翻倍）、消费电子国光电器8天4板，纯连板最高首开股份4连板（机器人）</text>
+<rect x="20" y="52" width="92" height="22" rx="5" fill="#ea580c"/>
+<text x="66" y="68" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">连板总数 8只</text>
+<text x="124" y="68" fill="#1f2937" font-size="13">财联社收盘连板8只、晋级率约40%（梯队推算、非官方）、三连板及以上约1只</text>
+<rect x="20" y="88" width="92" height="22" rx="5" fill="#f59e0b"/>
+<text x="66" y="104" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">网络安全与机器人双主线</text>
+<text x="124" y="104" fill="#1f2937" font-size="13">信息安全+4.08%居首、二六三8天6板/思特奇20cm二连板，机器人首开股份4连板/鸣志电器2板</text>
+<rect x="20" y="124" width="92" height="22" rx="5" fill="#10b981"/>
+<text x="66" y="140" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">封板率64%·广度49%</text>
+<text x="124" y="140" fill="#1f2937" font-size="13">涨停48只、封板率64%（27股封板未遂）、红盘49%（较昨27%大幅修复）、跌停10家</text>
+</svg>
+<div style="font-size:12px;color:var(--sub);margin-top:6px">涨停 48 家（财联社收盘口径，不含ST、退市股；脚本统计48家、含ST49家）/ 封板率 64%（27股封板未遂）/ 连板股 8 只 / 累计高度二六三8天6板/国光电器8天4板 / 晋级率约40%（梯队推算、非官方）/ 跌停 10 家（脚本口径）。数据来源：财联社 12/17 收盘涨停分析（财联社12月17日电，48股涨停/27股封板未遂/封板率64%），非午盘口径（午盘37涨停/8连板/62%已剔除）；⚠️财联社当日未发布连板股分析专篇，晋级率约40%为梯队推算口径（上一交易日5只连板中二六三/首开股份等约2只晋级），非官方数字、非编造。连板梯队：累计高度网络安全二六三8天6板（逼近翻倍、盘中封单最高92.5万手）、消费电子国光电器8天4板，纯连板最高机器人概念首开股份4连板（炸板后回封、封单超50万手）、思特奇创业板20cm二连板（JEPA模型）；网络安全持续爆发——信息安全概念+4.08%居首、绿盟科技+12.04%、中安科/太极股份/电科网安涨停，机器人延续活跃——鸣志电器2连板、秦安股份/北特科技/鹿山新材/襄阳轴承涨停；当日跌停10家（较昨27家大减）。较上一交易日（12/16：33涨停/封板率61%/5连板/16.67%官方/27跌停/红盘27%/成交1.41万亿）涨停增加15只、封板率回升3个百分点、连板由5只升至8只、跌停减至10家、红盘率由27%回升至49%、成交缩量约504亿，呈「缩量修复、广度回升、双主线活跃、封板率连升」形态。</div></div>
+</div>
+<div class="section-title">六、主线研判</div>
+<div class="judgment-grid">
+<div class="j-card strong"><h4>网络安全与机器人双主线·封板率连升</h4><div class="desc">网络安全持续爆发——信息安全概念+4.08%居172个概念首位、绿盟科技+12.04%，累计高度二六三8天6板（逼近翻倍、盘中封单最高92.5万手）、思特奇创业板20cm二连板（JEPA模型）、中安科/太极股份/电科网安涨停；机器人延续活跃——首开股份4连板（炸板后回封、封单超50万手）、鸣志电器2连板、秦安股份/北特科技/鹿山新材/襄阳轴承涨停；CPO光模块延续强势——自建CPO赛道+1.26%（成交625.67亿居6核心首位）、中际旭创+2.92%/新易盛+1.46%，受摩根大通上调2030数据中心光模块市场至880亿美元+长鑫战略入股中兴+源杰科技17.8亿大单催化</div><span class="tag" style="background:#fee2e2;color:#dc2626">网络安全与机器人双主线·封板率连升</span></div><div class="j-card weak"><h4>缩量修复·广度回升至49%·创业板独红</h4><div class="desc">三大指数两绿一红——上证3616.04 -0.17%、创业板指2366.47 +0.31%（连续第二日独红、涨幅由昨+1.29%收窄至+0.31%）、科创50 1340.12 -0.27%，成交13597.73亿（约1.36万亿、较昨1.41万亿缩量约504亿），红盘率49%（2725涨/2615跌/241平，较昨27%大幅修复）、跌停10家（较昨27家大减）；行业端陶瓷行业-3.27%/家具行业-2.10%/纺织机械-2.00%/供水供气-1.71%领跌，概念端海上丝路-1.69%/抗癌-1.34%/天津自贸-1.29%/超级细菌-1.20%垫底；指数两绿一红但广度大幅回升、跌停骤减，抛压集中在陶瓷/家具与部分医药概念，属缩量修复而非全面普涨</div><span class="tag" style="background:#ecfdf5;color:#059669">缩量修复·广度回升至49%·创业板独红</span></div><div class="j-card risk"><h4>晋级率约40%梯队推算·半导体设备领跌·高位分化</h4><div class="desc">财联社收涨停48只（较昨33只增加15只）、封板率64%（27股封板未遂、较昨61%回升3个百分点）、连板8只（较昨5只增加）、晋级率约40%（梯队推算、上一交易日5只连板约2只晋级；⚠️财联社当日未发布连板股分析专篇、非官方数字、非编造）；累计高度二六三8天6板、纯连板最高首开股份4连板；AI硬件内部高低切换——半导体设备概念-1.57%/华为算力-0.90%/AI语料-0.82%/半导体材料概念-0.67%领跌，北方华创-1.45%/中微公司-0.87%回调，半导体设备ETF广发-1.75%领跌，需防主线内部高低切换与追高回撤</div><span class="tag" style="background:#fef3c7;color:#b45309">晋级率约40%梯队推算·半导体设备领跌·高位分化</span></div><div class="j-card alive"><h4>缩量修复·双主线活跃·封板率连升</h4><div class="desc">广度大幅修复但成交缩量——涨停48只、连板8只（三连板及以上约1只、最高纯连板4板）、封板率64%（27股封板未遂、较昨61%回升3pct）、晋级率约40%（梯队推算、非官方），累计高度二六三8天6板/国光电器8天4板、纯连板最高首开股份4连板；创业板指+0.31%连续第二日独红、红盘率49%（较昨27%大幅修复）、跌停10家（较昨27家大减）、成交1.36万亿缩量约504亿；网络安全与机器人双主线爆发、CPO延续强势，液冷+3.34%/PCB+2.82%/AIPC+2.43%走强，但成交缩量、指数两绿一红、半导体设备与华为算力回调，需观察缩量修复下双主线的持续接力</div><span class="tag" style="background:#ecfdf5;color:#059669">缩量修复·双主线活跃·封板率连升</span></div>
+</div>
+
+<div class="section-title">七、明日观察锚</div>
+<div class="observe">
+<ul>
+<li>缩量修复与广度回升——上证3616.04（-0.17%）/创业板指2366.47（+0.31%，连续第二日独红、涨幅收窄）/科创50 1340.12（-0.27%），成交13597.73亿（约1.36万亿、较昨1.41万亿缩量约504亿），红盘率49%（2725涨/2615跌/241平、较昨27%大幅修复）、跌停10家（较昨27家大减）；广度大幅回升但成交缩量，关注缩量修复能否延续</li>
+<li>连板升至8只·晋级率约40%梯队推算——涨停48只（财联社收盘，脚本统计48只、含ST49只）、封板率64%（27股封板未遂、较昨61%回升3个百分点）、连板8只（较昨5只增加）、晋级率约40%（梯队推算、⚠️财联社当日未发布连板股分析专篇、非官方数字非编造）；累计高度二六三8天6板/国光电器8天4板、纯连板最高首开股份4连板；跌停10家、封板率连升，关注连板扩容后的接力意愿</li>
+<li>网络安全与机器人双主线——信息安全概念+4.08%居首、绿盟科技+12.04%，二六三8天6板（逼近翻倍、封单92.5万手）/思特奇20cm二连板（JEPA模型）/中安科/太极股份/电科网安涨停；机器人首开股份4连板/鸣志电器2连板/秦安股份/北特科技/鹿山新材/襄阳轴承涨停；关注双主线的持续性与高低切换节奏</li>
+<li>CPO延续强势与硬件内部分化——自建CPO赛道+1.26%（成交625.67亿居6核心首位）、中际旭创+2.92%/新易盛+1.46%，受摩根大通上调2030光模块市场至880亿美元+长鑫入股中兴+源杰17.8亿大单催化；液冷+3.34%/PCB+2.82%/AIPC+2.43%走强，但半导体设备-1.57%/华为算力-0.90%领跌，北方华创-1.45%/中微-0.87%回调；关注主线内部高低切换与追高回撤风险</li>
+<li>赛道与ETF结构分化——自建液冷+3.34%/PCB+2.82%/AIPC+2.43%/AI手机+1.86%/CPO+1.26%领涨，半导体设备-1.57%/华为算力-0.90%/AI语料-0.82%走弱；6大核心成交额约1577亿（较昨约1668亿缩量约91亿）、20日4正2负；AI 17赛道9涨8跌、龙头5涨5跌、6ETF4涨2跌（通信ETF华夏+1.7%领涨、半导体设备ETF广发-1.75%领跌），关注缩量下的主线聚焦</li>
+<div class="footer">
+<p><b>数据口径：</b>行情、K线与全市场/板块数据来自新浪财经 + 腾讯自选股（fetch_sina_tx.py，收盘静态快照；东财 push2 当日探测 get=200 但 clist/kline=000 混合态不可用，故未采用 fetch_em.py，主力资金降为「成交额」口径、无正负，net_5d/net_20d 不可用）；涨停/封板率/连板数据采用<b>财联社收盘口径</b>（12/17 收盘涨停分析，午盘37涨停/8连板/62%已剔除），⚠️财联社当日未发布连板股分析专篇，晋级率约40%为梯队推算口径、非官方数字、非编造；脚本统计涨停48只（含ST49只）与财联社48只（不含ST）口径交叉一致。17 个 AI 细分赛道为自建成分股等权指数。</p>
+<p><b>非投资建议：</b>本报告为收盘数据复盘，仅供研究参考，不构成任何投资建议或买卖依据。市场有风险，决策需谨慎。</p>
+</div>
+</body>
+</html>

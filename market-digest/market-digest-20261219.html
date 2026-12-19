@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>昨日市场大V观点整理 · 2026-12-18</title>
+<style>
+  :root{
+    --blue:#1e3a8a; --indigo:#4f46e5; --purple:#7c3aed;
+    --ink:#1f2937; --sub:#6b7280; --line:#e5e7eb;
+    --bg:#f7f8fb; --card:#ffffff; --red:#dc2626; --green:#16a34a;
+    --up:#dc2626; --down:#16a34a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.7;font-size:15px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:0 18px 64px}
+  .banner{background:linear-gradient(135deg,#1e3a8a 0%,#4f46e5 55%,#7c3aed 100%);
+    border-radius:24px;padding:34px 32px;color:#fff;margin:22px 0 26px;box-shadow:0 12px 30px rgba(79,70,229,.22)}
+  .banner .tag{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+    padding:3px 12px;border-radius:999px;font-size:12.5px;letter-spacing:.5px;margin-bottom:14px}
+  .banner h1{font-size:30px;font-weight:800;letter-spacing:1px;margin-bottom:10px}
+  .banner .date{font-size:14px;opacity:.92}
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px}
+  .kpi{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:12px 10px;text-align:center}
+  .kpi .num{font-size:21px;font-weight:800;line-height:1.2}
+  .kpi .cap{font-size:11.5px;opacity:.9;margin-top:4px}
+  @media(max-width:780px){.kpis{grid-template-columns:repeat(2,1fr)}.banner h1{font-size:23px}.banner{padding:26px 20px}.kpi .num{font-size:18px}}
+  section{background:var(--card);border-radius:18px;padding:24px 26px;margin-bottom:20px;box-shadow:0 3px 12px rgba(17,24,39,.05);border:1px solid var(--line)}
+  h2{font-size:21px;font-weight:800;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+  h2 .idx{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;
+    background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;font-size:15px;font-weight:800;flex:0 0 auto}
+  h2 .sub{font-size:13px;font-weight:500;color:var(--sub);margin-left:2px}
+  .lead{color:var(--sub);font-size:14px;margin:10px 0 16px}
+  .ov-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .ov-card{border-left:4px solid var(--indigo);background:#f5f6ff;border-radius:10px;padding:14px 16px}
+  .ov-card h3{font-size:15px;font-weight:700;margin-bottom:6px;color:var(--blue)}
+  .ov-card p{font-size:13.5px;color:#374151}
+  @media(max-width:780px){.ov-grid{grid-template-columns:1fr}}
+  .news-cat{margin-bottom:18px}
+  .news-cat h3{font-size:15.5px;font-weight:700;color:var(--purple);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .news-cat h3::before{content:"";width:8px;height:8px;border-radius:2px;background:linear-gradient(135deg,#4f46e5,#7c3aed)}
+  .news-item{background:#fafafe;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin-bottom:9px;font-size:14px}
+  .news-item b{color:var(--ink)}
+  .news-item .src{color:var(--sub);font-size:12.5px;margin-top:4px}
+  .news-item .num{display:inline-block;background:var(--indigo);color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px;margin-right:7px;vertical-align:middle}
+  .vtab-bar{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:4px 2px 12px;border-bottom:1px solid var(--line);margin-bottom:18px}
+  .vtab{flex:0 0 auto;border:1px solid var(--indigo);background:#fff;color:var(--indigo);font-weight:700;
+    font-size:13px;padding:8px 14px;border-radius:10px;cursor:pointer;transition:.15s;white-space:nowrap}
+  .vtab:hover{background:#eef0ff}
+  .vtab.active{background:linear-gradient(135deg,#4f46e5 0%,#7c3aed 100%);color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(124,58,237,.32)}
+  .vpanel{display:none}
+  .vpanel.active{display:block}
+  .cat-head{background:linear-gradient(135deg,#eef0ff,#f5f0ff);border-left:5px solid var(--purple);
+    border-radius:12px;padding:14px 18px;margin-bottom:16px}
+  .cat-head h3{font-size:17px;font-weight:800;color:var(--blue)}
+  .cat-head .cap{font-size:13px;color:var(--sub);margin-top:4px}
+  .vp-card{border:1px solid var(--line);border-radius:12px;padding:15px 18px;margin-bottom:13px;background:#fff}
+  .vp-card .vno{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:var(--indigo);border-radius:6px;padding:1px 8px;margin-right:8px}
+  .vp-card h4{font-size:15.5px;font-weight:750;display:inline;color:var(--ink)}
+  .vp-card .log{margin-top:8px;font-size:14px;color:#374151}
+  .vp-card .who{margin-top:8px;font-size:12.5px;color:var(--purple);font-weight:600}
+  .cd-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .cd-box{border-radius:12px;padding:16px 18px}
+  .cd-box.cons{background:#eefaf3;border:1px solid #c8e6d2}
+  .cd-box.div{background:#fff5f2;border:1px solid #f3cfc4}
+  .cd-box h3{font-size:15px;font-weight:800;margin-bottom:10px}
+  .cd-box.cons h3{color:#15803d}.cd-box.div h3{color:#c2410c}
+  .cd-box li{font-size:13.5px;margin:0 0 9px 16px}
+  @media(max-width:780px){.cd-grid{grid-template-columns:1fr}}
+  .att{font-size:13px;color:#374151}
+  .att table{width:100%;border-collapse:collapse;font-size:12.8px;margin-top:8px}
+  .att th,.att td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  .att th{background:#f3f4f8;font-weight:700;color:var(--blue)}
+  .att .ok{color:var(--green);font-weight:700}
+  .att .miss{color:var(--red);font-weight:700}
+  .note{background:#fffaf0;border:1px solid #f3e0b5;border-radius:10px;padding:10px 14px;font-size:12.8px;color:#7a5a00;margin-top:12px}
+  .warn{background:#fff5f2;border:1px solid #f3cfc4;border-radius:10px;padding:12px 16px;font-size:13.5px;color:#9a3412}
+  .foot{text-align:center;color:var(--sub);font-size:12px;margin-top:24px}
+  .up{color:var(--up);font-weight:700}.down{color:var(--down);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="banner">
+    <span class="tag">每日市场大V观点整理 · 自动生成</span>
+    <h1>昨日市场大V观点整理</h1>
+    <div class="date">2026-12-18（周五） · 数据来源：富国文档库 MCP · 大V知识库 / 富国基金</div>
+    <div class="kpis">
+      <div class="kpi"><div class="num">+4%↑</div><div class="cap">纳斯达克100·昨晚美股大反弹</div></div>
+      <div class="kpi"><div class="num">20cm</div><div class="cap">费城半导体·底部反弹入技术性牛市</div></div>
+      <div class="kpi"><div class="num">31%→7%</div><div class="cap">美光营收环比增速·下季指引骤降</div></div>
+      <div class="kpi"><div class="num">-20%+</div><div class="cap">2026全球手机出货·同比降幅</div></div>
+      <div class="kpi"><div class="num">8.6x/2.4x</div><div class="cap">长鑫/海力士·2027远期PE</div></div>
+    </div>
+  </div>
+
+  <!-- ① 昨日概览 -->
+  <section>
+    <h2><span class="idx">①</span>昨日概览<span class="sub">2026-12-18 周五大市</span></h2>
+    <p class="lead">本日核心矛盾是<b>科技超跌反弹的持续性存疑，与存储芯片周期见顶信号正面相撞</b>：昨晚纳指100涨超4%、费城半导体自底部反弹20cm进入技术性牛市，A股科创综指底部反弹也约20cm；但美股科技股CDS利率仍在创新高、信用风险担忧高位，反弹后加息预期再度走高、美债上行反过来压制股市，因此被判断为「熊市里的阶段性反弹、底部的顶部」。景气层面，美光财报数据全面超预期却盘后大跌6%，营收增速、毛利率、NAND出货三个拐点同步显现，12月上旬部分存储现货价转跌，韩国与中国出口数据交叉印证AI相关出口降温。配置上转向审慎：英国央行意外暂停加息、分红险预定利率或明年3月变化，长鑫相对海力士的远期估值溢价需更审慎评估。</p>
+    <div class="ov-grid">
+      <div class="ov-card"><h3>市场位置：反弹性质存疑</h3><p>纳指100涨超4%、费城半导体自底部反弹20cm进入技术性牛市，A股科创综指底部反弹约20cm；但美股科技股CDS利率仍在创新高、信用风险担忧高位，反弹后加息预期再走高、美债上行压制股市，作者判断为「熊市里的阶段性反弹」，应降低预期。</p></div>
+      <div class="ov-card"><h3>产业景气：存储芯片三大拐点</h3><p>美光最新财报全面超预期却盘后跌超6%：营收环比增速上季31%/本季17%/下季指引仅7%，毛利率连续三季度87%已筑顶，NAND出货容量本季环比下降、下季指引继续降；12月上旬部分存储现货价转跌，约2年涨价潮到头。</p></div>
+      <div class="ov-card"><h3>数据验证：出口与价格共振降温</h3><p>韩国11月存储出口增速较10月降15个百分点、SSD降115个百分点，12月前10日半导体日均出口环比下降；中国11月整体出口增速比10月降5个百分点、约一半来自AI相关拖累；三者与现货价转跌相互印证。</p></div>
+      <div class="ov-card"><h3>海外与估值：利率、央行与溢价</h3><p>英国央行意外暂停加息；分红险预定利率可能明年3月变化，对财富管理板块及股债定价意义重大；按2027预测净利润算远期PE，长鑫8.6倍是海力士2.4倍的3.59倍，作者对其国产替代溢价持审慎态度。</p></div>
+    </div>
+  </section>
+
+  <!-- ② 新闻要点 -->
+  <section>
+    <h2><span class="idx">②</span>新闻要点<span class="sub">当日 MCP 素材中的事实信息（本日来源较集中）</span></h2>
+    <div class="news-cat"><h3>政策与宏观</h3>
+      <div class="news-item"><span class="num">01</span>中央经济工作会议提出「加强对人工智能就业影响的监测评估和有效应对」，这是人工智能就业影响首次进入中央经济工作会议的政策框架。<div class="src">来源：富国基金《从蒸汽机到AI，机器越来越能干，个人该把力气花在哪？》（2026-12-18）</div></div>
+      <div class="news-item"><span class="num">02</span>分红险的预定利率可能明年3月就会有变化，对财富管理板块以及整个股债的定价都有重大意义。<div class="src">来源：表舅是养基大户《一个见顶的信号》（2026-12-18）</div></div>
+      <div class="news-item"><span class="num">03</span>AI出口增速的变化最终会影响明年宏观数据，从而影响财政发力的节奏和债市的节奏。<div class="src">来源：表舅是养基大户《一个见顶的信号》（2026-12-18）</div></div>
+    </div>
+    <div class="news-cat"><h3>资金面与信用</h3>
+      <div class="news-item"><span class="num">01</span>美光业绩说明会提示：AI领域信用风险大、企业融资困难、资本开支开始延期。<div class="src">来源：表舅是养基大户《一个见顶的信号》（2026-12-18）</div></div>
+      <div class="news-item"><span class="num">02</span>美股反弹后加息预期再次走高、美债上行，反过来继续压制股市；美股科技股CDS利率仍在创新高。<div class="src">来源：表舅是养基大户《一个见顶的信号》（2026-12-18）</div></div>
+    </div>
+    <div class="news-cat"><h3>板块与产业</h3>
+      <div class="news-item"><span class="num">01</span>美光最新一季财报及下季指引数据全面超预期，但盘后股价大跌逾6%：营收环比增速由上季31%、本季17%降至下季指引7%；毛利率在存储价格仍上涨中连续三季度为87%已筑顶；NAND出货容量本季环比下降、下季指引继续下降。<div class="src">来源：表舅是养基大户《一个见顶的信号》（2026-12-18）</div></div>
+      <div class="news-item"><span class="num">02</span>12月上旬起部分品种存储芯片现货价格已开始转跌，持续约2年的涨价潮到头；今年全球手机出货量同比降20%以上，中国企业NAND库存已处偏高水平。<div class="src">来源：表舅是养基大户《一个见顶的信号》（2026-12-18）</div></div>
+      <div class="news-item"><span class="num">03</span>韩国11月存储芯片出口金额单月同比增速较10月下降15个百分点、SSD下降115个百分点；12月前10日半导体日均出口环比下降。中国11月整体出口同比增速比10月下降5个百分点，其中约一半来自AI相关（集成电路、自动数据处理设备）出口增速下滑。<div class="src">来源：表舅是养基大户《一个见顶的信号》（2026-12-18）</div></div>
+    </div>
+    <div class="news-cat"><h3>海外市场</h3>
+      <div class="news-item"><span class="num">01</span>昨晚纳斯达克100涨超4%，费城半导体从底部起来20cm进入技术性牛市；A股科创综指底部反弹也约20cm。<div class="src">来源：表舅是养基大户《一个见顶的信号》（2026-12-18）</div></div>
+      <div class="news-item"><span class="num">02</span>英国央行意外暂停加息，对未来1年的海外资产配置有重要启发。<div class="src">来源：表舅是养基大户《一个见顶的信号》（2026-12-18）</div></div>
+      <div class="news-item"><span class="num">03</span>美光业绩会提示美国芯片出口管制力度加大，GPU出不去则配套存储芯片采购也会放缓；数据中心建设开始放缓。<div class="src">来源：表舅是养基大户《一个见顶的信号》（2026-12-18）</div></div>
+    </div>
+  </section>
+
+  <!-- ③ 大V观点（按品类分组 · Tab切换） -->
+  <section>
+    <h2><span class="idx">③</span>大V观点<span class="sub">按品类分组 · 共 8 条</span></h2>
+    <p class="lead">以下观点来自当日 MCP 知识库文档，按核心矛盾归类至 4 个品类，点击标签切换查看（默认展开第 1 类）。</p>
+
+    <div class="vtab-bar" id="vtab-bar">
+      <button type="button" class="vtab" data-tab="vp-A">A 市场位置与情绪：反弹是「底部的顶部」 1</button>
+      <button type="button" class="vtab" data-tab="vp-B">B 产业与景气：存储芯片周期见顶信号 2</button>
+      <button type="button" class="vtab" data-tab="vp-C">C 交叉验证：出口与价格数据印证同一趋势 2</button>
+      <button type="button" class="vtab" data-tab="vp-D">D 海外与配置：利率、央行与估值溢价 3</button>
+    </div>
+
+    <!-- A -->
+    <div class="vpanel" id="vp-A">
+      <div class="cat-head">
+        <h3>A 市场位置与情绪：反弹是「底部的顶部」</h3>
+        <div class="cap">本日最核心的判断——科技板块的反弹更像熊市里的阶段性反弹，信用利差与利率仍在压制，降低预期为宜。</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">01</span><h4>科技反弹更像熊市里的阶段性反弹，反弹后利率上行继续压制，应降低预期</h4>
+        <div class="log">昨晚纳指100涨超4%、费城半导体自底部起来20cm进入技术性牛市，A股科创综指底部反弹也约20cm；但美股科技股CDS利率依然在创新高、信用风险担忧仍在高位、产业发展磕磕碰碰。美股反弹后加息预期再次走高、美债上行，反过来继续压制股市，因此当前更接近「底部的顶部」而非趋势反转。</div>
+        <div class="who">公众号：表舅是养基大户</div>
+      </div>
+    </div>
+
+    <!-- B -->
+    <div class="vpanel" id="vp-B">
+      <div class="cat-head">
+        <h3>B 产业与景气：存储芯片周期见顶信号</h3>
+        <div class="cap">营收增速、毛利率、出货量三个拐点同步显现，涨价潮从「永远缺存储」转向供需逆转。</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">02</span><h4>美光数据全面超预期却盘后跌6%，营收增速/毛利率/出货量三个拐点同步出现</h4>
+        <div class="log">营收环比增速上季31%、本季17%、下季指引仅7%，营收已现涨不动迹象；存储价格仍上涨中毛利率连续三季度87%，毛利在此位置筑顶；NAND（与消费电子更相关）本季出货容量环比下降、下季指引继续下降。</div>
+        <div class="who">公众号：表舅是养基大户</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">03</span><h4>存储现货价12月上旬转跌，AI资本开支降速叠加消费电子需求压制使涨价潮到头</h4>
+        <div class="log">持续约2年的涨价潮在12月上旬部分品种现货价格转跌。美光业绩会直白提示：AI领域信用风险大、企业融资困难、资本开支延期，数据中心建设放缓，出口管制加大致GPU与配套存储采购放缓；手机涨价致消费者不换机，今年全球手机出货同比降超20%，中国企业NAND库存偏高，供需开始逆转。</div>
+        <div class="who">公众号：表舅是养基大户</div>
+      </div>
+    </div>
+
+    <!-- C -->
+    <div class="vpanel" id="vp-C">
+      <div class="cat-head">
+        <h3>C 交叉验证：出口与价格数据印证同一趋势</h3>
+        <div class="cap">韩国出口、中国出口与现货价格三条独立数据线相互印证AI相关出口降温，并被用于推演明年财政与债市节奏。</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">04</span><h4>韩国出口数据验证存储降温：11月增速回落、12月前10日日均出口环比下降</h4>
+        <div class="log">11月韩国存储芯片出口金额虽仍同比大幅增长，但单月同比增速较10月下降15个百分点，其中SSD较10月下降115个百分点；上周末披露的12月前10日数据显示半导体日均出口已环比下降，与存储现货价转跌相对应。</div>
+        <div class="who">公众号：表舅是养基大户</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">05</span><h4>中国出口数据印证同一趋势，并将影响明年财政发力与债市节奏</h4>
+        <div class="log">11月整体出口同比增速比10月下降5个百分点，约一半来自AI相关（集成电路、自动数据处理设备）出口增速下滑，且源于平均出口单价同比涨幅收窄。作者提示：AI出口增速变化最终会影响明年宏观数据，进而影响财政发力节奏与债市节奏，将在27年展望中具体讨论。</div>
+        <div class="who">公众号：表舅是养基大户</div>
+      </div>
+    </div>
+
+    <!-- D -->
+    <div class="vpanel" id="vp-D">
+      <div class="cat-head">
+        <h3>D 海外与配置：利率、央行与估值溢价</h3>
+        <div class="cap">海外货币政策路径出现分化信号，长鑫相对海力士的远期估值溢价被审慎看待，闲钱配置重回低波底仓。</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">06</span><h4>英国央行意外暂停加息、分红险预定利率或明年3月变化，海外与股债定价面临新变量</h4>
+        <div class="log">作者点出两件大事：分红险预定利率可能明年3月变化，对财富管理板块及整个股债定价有重大意义；英国央行意外暂停加息，对未来一年海外资产配置有重要启发。叠加美股反弹后加息预期再走高、美债上行，海外利率路径的分歧加大。</div>
+        <div class="who">公众号：表舅是养基大户</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">07</span><h4>长鑫2027远期PE 8.6倍是海力士2.4倍的3.59倍，国产替代溢价持审慎态度</h4>
+        <div class="log">截至昨日收盘，SK海力士总市值4.33万亿元、长鑫2.75万亿元；按2027年预测净利润（海力士1.8万亿、长鑫约3200亿）算远期PE，海力士2.4倍、长鑫8.6倍。溢价是否合理取决于国产替代、份额挤占、技术进步与A股流动性优势能给多少溢价，作者个人持审慎态度。</div>
+        <div class="who">公众号：表舅是养基大户</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">08</span><h4>闲钱打理重回低波底仓：固收类基金按风险收益分层，中长纯债不带权益敞口</h4>
+        <div class="log">固收类产品按风险收益从低到高排序为货币基金→短期纯债→中长期纯债→混合债券型一级→混合债券型二级→可转债基金，前三级不投股票；近一年混合债券型一级指数+1.29%、二级-0.15%（截至2026-12-05），主要受权益市场拖累。中长期纯债因不投股票、不投可转债，被作为低波动底仓与短期闲钱配置选项之一。</div>
+        <div class="who">公众号：富国基金</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ 共识与分歧 -->
+  <section>
+    <h2><span class="idx">④</span>共识与分歧<span class="sub">来自当日观点归纳</span></h2>
+    <div class="cd-grid">
+      <div class="cd-box cons">
+        <h3>共识</h3>
+        <ul>
+          <li>科技板块本轮反弹是熊市里的阶段性反弹、「底部的顶部」，科技股CDS利率创新高、信用风险未解，应降低预期而不宜追高。</li>
+          <li>存储芯片在营收增速、毛利率、NAND出货三个维度均已出现周期见顶的拐点信号，美光超预期财报仍盘后大跌即是印证。</li>
+          <li>12月上旬部分存储现货价转跌，持续约2年的涨价潮到头；AI资本开支降速、数据中心建设放缓与消费电子需求压制是共同原因。</li>
+          <li>韩国出口、中国出口与现货价格三条数据线相互印证，指向AI相关出口与存储景气同步降温。</li>
+          <li>配置转向审慎：海外利率路径分歧加大，长鑫相对海力士的远期估值溢价需审慎评估，闲钱打理重回低波固收底仓。</li>
+        </ul>
+      </div>
+      <div class="cd-box div">
+        <h3>分歧</h3>
+        <ul>
+          <li><b>反弹性质：</b>表面看是费半/科创综指底部反弹20cm的「技术性牛市」，但作者依据CDS利率创新高判断为熊市阶段性反弹——同一组价格数据存在两种不同的定性。</li>
+          <li><b>存储景气：</b>营收、出口同比仍处大幅增长，涨价潮「到头」还是短期调整存在观察空间；作者列出三大拐点，但承认均基于公开信息的推断，结论交由读者自行判断。</li>
+          <li><b>长鑫估值溢价：</b>8.6倍远期PE相对海力士2.4倍是否合理，取决于国产替代、份额挤占、技术进步与A股流动性给多少溢价，作者审慎而市场此前给出高溢价。</li>
+          <li><b>海外利率：</b>英国央行意外暂停加息与美股加息预期再度走高、美债上行方向相反，海外货币政策路径分歧加大。</li>
+          <li><b>口径说明：</b>本日实质市场观点仅来自单一公众号（表舅是养基大户），以上部分「分歧」为其文中并列呈现的多空线索，并非不同机构间的观点对立，读者需注意来源集中度。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑤ 原始素材清单 -->
+  <section>
+    <h2><span class="idx">⑤</span>原始素材清单<span class="sub">MCP 同步日期：2026-12-19</span></h2>
+    <div class="att">
+      <table>
+        <tr><th>素材</th><th>市场日期</th><th>状态</th></tr>
+        <tr><td>大V知识库（MCP）</td><td>2026-12-18</td><td class='ok'>标题命中 1 篇，正文可读 1 篇（表舅是养基大户）</td></tr>
+        <tr><td>富国基金（MCP）</td><td>2026-12-18</td><td class='ok'>命中 2 篇，正文可读 2 篇（主体为产品宣传/投教）</td></tr>
+        <tr><td>剔除篇目（非直接市场内容）</td><td>2026-12-18</td><td class='miss'>2 篇（产品营销 1 + 就业投教 1）</td></tr>
+      </table>
+      <div class="note">
+        <b>数据源说明：</b>自 2026-11-30 起本任务不再读取 163 邮箱，改为读取「富国文档库」MCP（大V知识库 + 富国基金）；因 ask 工具未配置模型、知识检索索引暂不可用，采用文档清单 + 正文读取方式。本日从大V知识库与富国基金知识库读取市场日期 2026-12-18 的文档共 3 篇，其中实质市场观点 1 篇。<br><b>剔除篇目（非直接市场内容，未单列为观点）：</b><br>
+        · 富国基金《近一年收益近4%的纯债基金，5万额度重新打开了！》—— 具体产品营销/带货宣传（申购限额、费率、渠道引流），主体剔除；仅取其中「固收风险收益分层、混合债券一级近一年+1.29%/二级-0.15%」等客观数据作为新闻事实参考。<br>
+        · 富国基金《从蒸汽机到AI，机器越来越能干，个人该把力气花在哪？》—— 就业趋势科普与能力投资投教，主体剔除；仅取其中「中央经济工作会议首次将AI就业影响纳入政策框架」作为政策事实。<br><b>不可分析文档：</b>本日无正文仅为标题或短语的文档。<br><b>口径说明：</b>本日实质观点主要来自单一公众号（表舅是养基大户《一个见顶的信号》，2026-12-18），KPI 与观点数据均出自该文；文中远期PE、手机出货、出口增速等为其引用数据，仅作研究参考，不构成投资建议。来源集中度较高，请读者留意。
+      </div>
+      <p style="margin-top:12px;font-size:12.5px;color:var(--sub)">MCP 同步日期：2026-12-19｜来源：富国文档库 MCP · 大V知识库 / 富国基金｜市场日期为同步日前一天（2026-12-18，周五）。</p>
+    </div>
+  </section>
+
+  <div class="foot">本报告由自动化任务每日生成 · 数据来源为公开自媒体观点聚合，仅供研究参考，不构成投资建议</div>
+
+</div>
+
+
+<noscript><style>.vpanel{display:block!important}.vtab-bar{display:none}</style></noscript>
+<script>
+(function(){
+  var bar=document.getElementById('vtab-bar');
+  if(!bar)return;
+  var tabs=bar.querySelectorAll('.vtab');
+  function activate(id){
+    tabs.forEach(function(t){t.classList.toggle('active', t.getAttribute('data-tab')===id);});
+    document.querySelectorAll('.vpanel').forEach(function(p){p.classList.toggle('active', p.id===id);});
+    try{localStorage.setItem('md-vtab-active', id);}catch(e){}
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){activate(t.getAttribute('data-tab'));});
+  });
+  var saved=null;
+  try{saved=localStorage.getItem('md-vtab-active');}catch(e){}
+  var valid=saved && document.getElementById(saved);
+  activate(valid?saved:tabs[0].getAttribute('data-tab'));
+})();
+</script>
+</body>
+</html>

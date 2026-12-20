@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>昨日市场大V观点整理 · 2026-12-19</title>
+<style>
+  :root{
+    --blue:#1e3a8a; --indigo:#4f46e5; --purple:#7c3aed;
+    --ink:#1f2937; --sub:#6b7280; --line:#e5e7eb;
+    --bg:#f7f8fb; --card:#ffffff; --red:#dc2626; --green:#16a34a;
+    --up:#dc2626; --down:#16a34a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.7;font-size:15px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:0 18px 64px}
+  .banner{background:linear-gradient(135deg,#1e3a8a 0%,#4f46e5 55%,#7c3aed 100%);
+    border-radius:24px;padding:34px 32px;color:#fff;margin:22px 0 26px;box-shadow:0 12px 30px rgba(79,70,229,.22)}
+  .banner .tag{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+    padding:3px 12px;border-radius:999px;font-size:12.5px;letter-spacing:.5px;margin-bottom:14px}
+  .banner h1{font-size:30px;font-weight:800;letter-spacing:1px;margin-bottom:10px}
+  .banner .date{font-size:14px;opacity:.92}
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px}
+  .kpi{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:12px 10px;text-align:center}
+  .kpi .num{font-size:21px;font-weight:800;line-height:1.2}
+  .kpi .cap{font-size:11.5px;opacity:.9;margin-top:4px}
+  @media(max-width:780px){.kpis{grid-template-columns:repeat(2,1fr)}.banner h1{font-size:23px}.banner{padding:26px 20px}.kpi .num{font-size:18px}}
+  section{background:var(--card);border-radius:18px;padding:24px 26px;margin-bottom:20px;box-shadow:0 3px 12px rgba(17,24,39,.05);border:1px solid var(--line)}
+  h2{font-size:21px;font-weight:800;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+  h2 .idx{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;
+    background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;font-size:15px;font-weight:800;flex:0 0 auto}
+  h2 .sub{font-size:13px;font-weight:500;color:var(--sub);margin-left:2px}
+  .lead{color:var(--sub);font-size:14px;margin:10px 0 16px}
+  .ov-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .ov-card{border-left:4px solid var(--indigo);background:#f5f6ff;border-radius:10px;padding:14px 16px}
+  .ov-card h3{font-size:15px;font-weight:700;margin-bottom:6px;color:var(--blue)}
+  .ov-card p{font-size:13.5px;color:#374151}
+  @media(max-width:780px){.ov-grid{grid-template-columns:1fr}}
+  .news-cat{margin-bottom:18px}
+  .news-cat h3{font-size:15.5px;font-weight:700;color:var(--purple);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .news-cat h3::before{content:"";width:8px;height:8px;border-radius:2px;background:linear-gradient(135deg,#4f46e5,#7c3aed)}
+  .news-item{background:#fafafe;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin-bottom:9px;font-size:14px}
+  .news-item b{color:var(--ink)}
+  .news-item .src{color:var(--sub);font-size:12.5px;margin-top:4px}
+  .news-item .num{display:inline-block;background:var(--indigo);color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px;margin-right:7px;vertical-align:middle}
+  .vtab-bar{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:4px 2px 12px;border-bottom:1px solid var(--line);margin-bottom:18px}
+  .vtab{flex:0 0 auto;border:1px solid var(--indigo);background:#fff;color:var(--indigo);font-weight:700;
+    font-size:13px;padding:8px 14px;border-radius:10px;cursor:pointer;transition:.15s;white-space:nowrap}
+  .vtab:hover{background:#eef0ff}
+  .vtab.active{background:linear-gradient(135deg,#4f46e5 0%,#7c3aed 100%);color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(124,58,237,.32)}
+  .vpanel{display:none}
+  .vpanel.active{display:block}
+  .cat-head{background:linear-gradient(135deg,#eef0ff,#f5f0ff);border-left:5px solid var(--purple);
+    border-radius:12px;padding:14px 18px;margin-bottom:16px}
+  .cat-head h3{font-size:17px;font-weight:800;color:var(--blue)}
+  .cat-head .cap{font-size:13px;color:var(--sub);margin-top:4px}
+  .vp-card{border:1px solid var(--line);border-radius:12px;padding:15px 18px;margin-bottom:13px;background:#fff}
+  .vp-card .vno{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:var(--indigo);border-radius:6px;padding:1px 8px;margin-right:8px}
+  .vp-card h4{font-size:15.5px;font-weight:750;display:inline;color:var(--ink)}
+  .vp-card .log{margin-top:8px;font-size:14px;color:#374151}
+  .vp-card .who{margin-top:8px;font-size:12.5px;color:var(--purple);font-weight:600}
+  .cd-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .cd-box{border-radius:12px;padding:16px 18px}
+  .cd-box.cons{background:#eefaf3;border:1px solid #c8e6d2}
+  .cd-box.div{background:#fff5f2;border:1px solid #f3cfc4}
+  .cd-box h3{font-size:15px;font-weight:800;margin-bottom:10px}
+  .cd-box.cons h3{color:#15803d}.cd-box.div h3{color:#c2410c}
+  .cd-box li{font-size:13.5px;margin:0 0 9px 16px}
+  @media(max-width:780px){.cd-grid{grid-template-columns:1fr}}
+  .att{font-size:13px;color:#374151}
+  .att table{width:100%;border-collapse:collapse;font-size:12.8px;margin-top:8px}
+  .att th,.att td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  .att th{background:#f3f4f8;font-weight:700;color:var(--blue)}
+  .att .ok{color:var(--green);font-weight:700}
+  .att .miss{color:var(--red);font-weight:700}
+  .note{background:#fffaf0;border:1px solid #f3e0b5;border-radius:10px;padding:10px 14px;font-size:12.8px;color:#7a5a00;margin-top:12px}
+  .warn{background:#fff5f2;border:1px solid #f3cfc4;border-radius:10px;padding:12px 16px;font-size:13.5px;color:#9a3412}
+  .foot{text-align:center;color:var(--sub);font-size:12px;margin-top:24px}
+  .up{color:var(--up);font-weight:700}.down{color:var(--down);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="banner">
+    <span class="tag">每日市场大V观点整理 · 自动生成</span>
+    <h1>昨日市场大V观点整理</h1>
+    <div class="date">2026-12-19（周六） · 数据来源：富国文档库 MCP · 富国基金</div>
+    <div class="kpis">
+      <div class="kpi"><div class="num">75.4%</div><div class="cap">沪深300股权风险溢价·近十年历史分位</div></div>
+      <div class="kpi"><div class="num">20个交易日</div><div class="cap">春季躁动窗口·平均持续时间</div></div>
+      <div class="kpi"><div class="num">3大变数</div><div class="cap">财政纪律 / 外需景气 / AI需求突变</div></div>
+      <div class="kpi"><div class="num">5大类</div><div class="cap">出口全线提速·AI高增但分化</div></div>
+      <div class="kpi"><div class="num">哑铃配置</div><div class="cap">红利+主题·2027基准假设</div></div>
+    </div>
+  </div>
+
+  <!-- ① 昨日概览 -->
+  <section>
+    <h2><span class="idx">①</span>昨日概览<span class="sub">2026-12-19 周六大市</span></h2>
+    <p class="lead">今日为周六休市，市场观点集中于富国基金「一起投12月专场」跨年策略会。本日核心矛盾是：<b>站在2026岁尾，政策底与低利率已夯实配置支撑，但2027年的主线仍是「科技与债务谁主沉浮」——一边是沪深300股权风险溢价处于近十年75.4%分位、春季躁动窗口提供安全边际；另一边是全球债务进入「敏感」区间、海外实际利率居高、盈利预期下修，配置需以哑铃（红利+主题）应对。</b>嘉宾一致认为负面盈利预期已较大程度计入估值，从现在到明年或有一次不错的反弹；但打破一致预期的三大变数——财政纪律、外需景气、AI需求突变——将决定反弹能否从「躁动」走向「趋势」。</p>
+    <div class="ov-grid">
+      <div class="ov-card"><h3>宏观：全球债务进入敏感区间</h3><p>马全胜指出，美债规模持续扩张与利率高位筑顶或同频共振，AI投资资金来源正逐渐转向外部举债，欧洲局部国家债务压力较大；国内压低利率既是稳增长需要，也是债务置换的直接需求，低利率与强货币构成资产配置的重要条件。</p></div>
+      <div class="ov-card"><h3>市场：春季躁动提供安全边际</h3><p>刘晨明认为盈利的负面预期已较大程度计入估值，从现在到明年或有一次不错的反弹；每年春节至两会期间的「春季躁动」平均持续约20个交易日，是未来一个季度的安全边际窗口。</p></div>
+      <div class="ov-card"><h3>黄金：再配置窗口逐渐打开</h3><p>2026年黄金经历集中抛盘、K型分化失血与加息挤兑后，供需关系趋稳、价格中枢重回全球流动性主导；2027年加息周期如何结束与中期美元走弱，是黄金投资最核心的观察变量。</p></div>
+      <div class="ov-card"><h3>配置：从Beta选择到Alpha创造</h3><p>蔡卡尔提示沪深300股权风险溢价处于近十年75.4%历史分位（Wind，截至2026/12/9），低利率支撑权益相对配置价值；但短期收益仍有不确定性，较长持有期才呈现明显差异，应先选Beta再选Alpha。</p></div>
+    </div>
+  </section>
+
+  <!-- ② 新闻要点 -->
+  <section>
+    <h2><span class="idx">②</span>新闻要点<span class="sub">周六休市 · 事实信息取自策略会纪要中的公开数据</span></h2>
+    <div class="news-cat"><h3>政策与宏观</h3>
+      <div class="news-item"><span class="num">01</span>2026年资本市场核心逻辑是流动性逆转、全球资产「杀估值」；2027年焦点转向「科技与债务谁主沉浮」。<div class="src">来源：富国基金《新岁将启，2027大类资产如何排兵布阵？一起投12月专场给出答案》（2026-12-19）</div></div>
+      <div class="news-item"><span class="num">02</span>国内压低利率既是稳增长需要，也是债务置换的直接需求，低利率与强货币构成2027年资产配置的重要条件。<div class="src">来源：富国基金《新岁将启，2027大类资产如何排兵布阵？一起投12月专场给出答案》（2026-12-19）</div></div>
+      <div class="news-item"><span class="num">03</span>下一年财政力度在12月初基本确认，「能否打破财政纪律」被视为2027年重要变数；结构性机会指向上海地产、特高压与算力网。<div class="src">来源：富国基金《新岁将启，2027大类资产如何排兵布阵？一起投12月专场给出答案》（2026-12-19）</div></div>
+    </div>
+    <div class="news-cat"><h3>资金面</h3>
+      <div class="news-item"><span class="num">01</span>沪深300股权风险溢价处于近十年75.4%历史分位，低利率环境为权益资产的相对配置价值提供支撑（数据来源：Wind，截至2026/12/9）。<div class="src">来源：富国基金《新岁将启，2027大类资产如何排兵布阵？一起投12月专场给出答案》（2026-12-19）</div></div>
+      <div class="news-item"><span class="num">02</span>AI投资资金来源正逐渐转向外部举债，债务扩张在欧洲局部国家呈现较大压力；美债规模持续扩张与利率高位筑顶或同频共振。<div class="src">来源：富国基金《新岁将启，2027大类资产如何排兵布阵？一起投12月专场给出答案》（2026-12-19）</div></div>
+    </div>
+    <div class="news-cat"><h3>板块与产业</h3>
+      <div class="news-item"><span class="num">01</span>出口5大类全线提速，AI高增但内部分化，机电、消费品边际改善；出口景气的变数在于美联储加息与中欧贸易关系。<div class="src">来源：富国基金《新岁将启，2027大类资产如何排兵布阵？一起投12月专场给出答案》（2026-12-19）</div></div>
+      <div class="news-item"><span class="num">02</span>通用大模型可「跨界」指挥机器人，补齐机器人「大脑」短板，帮助其听懂指令、看懂现场、自主拆解任务。<div class="src">来源：富国基金《一周大赏 | 年末对账，你今年的AI消费有多少？》（2026-12-19）</div></div>
+    </div>
+    <div class="news-cat"><h3>海外市场</h3>
+      <div class="news-item"><span class="num">01</span>全球债务进入「敏感」区间，美债信用不断遭受侵蚀，规模扩张与利率高位筑顶或同频共振。<div class="src">来源：富国基金《新岁将启，2027大类资产如何排兵布阵？一起投12月专场给出答案》（2026-12-19）</div></div>
+      <div class="news-item"><span class="num">02</span>2027年加息周期如何结束与中期美元走弱，将是黄金投资最核心的观察变量；海外实际利率居高仍是资产配置的主要外部约束。<div class="src">来源：富国基金《新岁将启，2027大类资产如何排兵布阵？一起投12月专场给出答案》（2026-12-19）</div></div>
+    </div>
+  </section>
+
+  <!-- ③ 大V观点（按品类分组 · Tab切换） -->
+  <section>
+    <h2><span class="idx">③</span>大V观点<span class="sub">按品类分组 · 共 15 条</span></h2>
+    <p class="lead">以下观点来自当日 MCP 知识库文档，按核心矛盾归类至 5 个品类，点击标签切换查看（默认展开第 1 类）。</p>
+
+    <div class="vtab-bar" id="vtab-bar">
+      <button type="button" class="vtab" data-tab="vp-A">A 宏观与政策：债务敏感期的财政变数 3</button>
+      <button type="button" class="vtab" data-tab="vp-B">B 市场位置与情绪：春季躁动的安全边际 3</button>
+      <button type="button" class="vtab" data-tab="vp-C">C 黄金与大类资产：再配置窗口打开 2</button>
+      <button type="button" class="vtab" data-tab="vp-D">D 产业与配置：AI豹变与哑铃应对 4</button>
+      <button type="button" class="vtab" data-tab="vp-E">E 配置纪律：从Beta选择到Alpha创造 3</button>
+    </div>
+
+    <!-- A -->
+    <div class="vpanel" id="vp-A">
+      <div class="cat-head">
+        <h3>A 宏观与政策：债务敏感期的财政变数</h3>
+        <div class="cap">跨年配置的第一层矛盾来自全球债务与国内低利率的并行：外部债务进入敏感区，内部低利率与强货币成为配置前提，财政力度是待确认的变数。</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">01</span><h4>全球债务进入「敏感」区间，美债规模扩张与利率高位筑顶或同频共振</h4>
+        <div class="log">马全胜指出，规模持续扩张之下美债信用不断遭受侵蚀，美债规模扩张与利率高位筑顶或同频共振；AI投资资金来源正逐渐转向外部举债，债务扩张在欧洲局部国家呈现较大压力。2027年「科技与债务，谁主沉浮」成为核心命题。</div>
+        <div class="who">公众号：富国基金 · 马全胜（投资顾问部总经理）</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">02</span><h4>国内低利率与强货币构成资产配置重要条件，压低利率是稳增长与债务置换的双重需要</h4>
+        <div class="log">马全胜强调，压低利率既是稳增长的需要，更是债务置换的直接需求。由此推演：黄金对债务和风险溢价定价，权益关注海外优秀资产与「十五五」核心资产，固收因利率风险较低而成为资产配置的基座，新兴产业与高端制造反哺资产稳定增值。</div>
+        <div class="who">公众号：富国基金 · 马全胜（投资顾问部总经理）</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">03</span><h4>「能否打破财政纪律」是2027年第一变数，结构性机会看上海地产、特高压与算力网</h4>
+        <div class="log">刘晨明提出，下一年的财政力度在12月初得到基本确认，能否打破财政纪律是打破一致预期的三大变数之一。他同时点出内地地产的结构性机会在上海地产，基建的结构性机会在特高压与算力网。</div>
+        <div class="who">公众号：广发证券 · 刘晨明（策略首席分析师）</div>
+      </div>
+    </div>
+
+    <!-- B -->
+    <div class="vpanel" id="vp-B">
+      <div class="cat-head">
+        <h3>B 市场位置与情绪：春季躁动的安全边际</h3>
+        <div class="cap">第二层矛盾是「估值已计入多少悲观预期」：嘉宾普遍认为盈利负面预期已充分反映，短期躁动窗口提供了安全边际，但兑现节奏仍有分歧。</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">04</span><h4>盈利负面预期已较大程度计入估值，从现在到明年或有一次不错的反弹</h4>
+        <div class="log">刘晨明判断，当前对于盈利的负面预期已经较大程度计入估值，从现在到明年或有一次不错的反弹。基准假设是2027年盈利大幅降速、缺少基本面投资机会，配置偏向哑铃（红利+主题）。</div>
+        <div class="who">公众号：广发证券 · 刘晨明（策略首席分析师）</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">05</span><h4>春季躁动约20个交易日，是未来一季度的安全边际窗口</h4>
+        <div class="log">刘晨明指出，春季交易有两个重要时间点——春节与两会，期间市场通常有较好的「赚钱效应」，即市场熟知的「春季躁动」，平均持续时间约20个交易日，构成未来一个季度的安全边际。</div>
+        <div class="who">公众号：广发证券 · 刘晨明（策略首席分析师）</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">06</span><h4>沪深300 ERP处于近十年75.4%分位，但较长持有期限才呈现明显收益差异</h4>
+        <div class="log">蔡卡尔提示，当前沪深300股权风险溢价处于近十年75.4%的历史分位（Wind，截至2026/12/9），低利率环境为权益资产的相对配置价值提供支撑；即使在历史高ERP环境下，短期收益仍有较大不确定性，较长持有期限的历史表现才呈现较明显差异。</div>
+        <div class="who">公众号：富国基金 · 蔡卡尔（量化投资研究部总经理）</div>
+      </div>
+    </div>
+
+    <!-- C -->
+    <div class="vpanel" id="vp-C">
+      <div class="cat-head">
+        <h3>C 黄金与大类资产：再配置窗口打开</h3>
+        <div class="cap">第三层矛盾是黄金定价权的迁移：经历2026年三轮冲击后供需趋稳，2027年加息如何收场与美元走向决定黄金的中枢。</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">07</span><h4>黄金市场再配置的窗口逐渐打开，供需趋稳后价格中枢重回全球流动性主导</h4>
+        <div class="log">马全胜回顾2026年黄金：从美伊战争背景下的集中抛盘，到K型分化中的失血，再到美联储加息的挤兑；当供需关系趋稳后，黄金价格中枢又受全球流动性影响。再配置窗口正逐渐打开。</div>
+        <div class="who">公众号：富国基金 · 马全胜（投资顾问部总经理）</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">08</span><h4>加息周期如何结束与中期美元走弱，是2027年黄金投资最核心的观察变量</h4>
+        <div class="log">在「2027黄金市场与资产配置核心逻辑」主题演讲中，马全胜把加息周期的结束方式与中期美元走弱并列为黄金投资的两大核心观察变量，并强调黄金是对债务和风险溢价定价的资产。</div>
+        <div class="who">公众号：富国基金 · 马全胜（投资顾问部总经理）</div>
+      </div>
+    </div>
+
+    <!-- D -->
+    <div class="vpanel" id="vp-D">
+      <div class="cat-head">
+        <h3>D 产业与配置：AI豹变与哑铃应对</h3>
+        <div class="cap">第四层矛盾是AI的周期属性之争：AI属需求突变、不符合固有基本面周期，但出口链已现分化，基准策略仍以哑铃应对不确定性。</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">09</span><h4>AI属于需求突变，不符合任何固有的基本面周期规律</h4>
+        <div class="log">刘晨明提出「AI豹变」：周期的宿命是过往牛市一旦走熊很难再有幻想，但AI属于需求突变，不符合任何固有的基本面周期规律。这是打破一致预期的第三大变数。</div>
+        <div class="who">公众号：广发证券 · 刘晨明（策略首席分析师）</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">10</span><h4>出口5大类全线提速、AI高增但分化，变数在美联储加息与中欧贸易关系</h4>
+        <div class="log">刘晨明指出出口链景气度：出口5大类全线提速，AI高增但内部分化，机电与消费品也边际改善；主要变数在于美联储加息以及中国与欧盟的贸易关系。</div>
+        <div class="who">公众号：广发证券 · 刘晨明（策略首席分析师）</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">11</span><h4>基准假设下配置偏哑铃（红利+主题），打破一致预期看三大变数</h4>
+        <div class="log">刘晨明给出一个基准假设：2027年盈利大幅降速、缺少基本面投资机会，配置策略偏向哑铃（红利+主题）。能否打破这一一致预期，取决于打破财政纪律、外需景气度、AI需求突变三大变数。</div>
+        <div class="who">公众号：广发证券 · 刘晨明（策略首席分析师）</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">12</span><h4>通用大模型跨界指挥机器人，补齐「大脑」短板推动具身智能落地</h4>
+        <div class="log">富国基金周六栏目观察：随着智能程度提高，通用大模型可「跨界」指挥机器人，帮助机器人听懂指令、看懂现场、自主拆解任务，意味着机器人未来有望自主灵活地解决问题——产业层面指向具身智能的应用落地。</div>
+        <div class="who">公众号：富国基金《一周大赏》</div>
+      </div>
+    </div>
+
+    <!-- E -->
+    <div class="vpanel" id="vp-E">
+      <div class="cat-head">
+        <h3>E 配置纪律：从Beta选择到Alpha创造</h3>
+        <div class="cap">第五层矛盾是超额收益从何而来：选指数即选投资逻辑，先选Beta再选Alpha，并重视超额的质量与稳定性。</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">13</span><h4>选择指数也是选择一种投资逻辑，先选Beta再选Alpha</h4>
+        <div class="log">蔡卡尔提出「指数之上——从Beta选择到Alpha创造」：投资者应先选Beta（认识投资方向、理解自己在投什么），再选Alpha（拓展收益来源、理解超额如何获得），最后评价Alpha（重视收益质量、理解产品如何评价）。</div>
+        <div class="who">公众号：富国基金 · 蔡卡尔（量化投资研究部总经理）</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">14</span><h4>A500分散寻找Alpha、中证红利重分红质量、创业板指重成长兑现</h4>
+        <div class="log">蔡卡尔指出，典型宽基指数增强的年度平均Alpha多年为正，超额并非只出现在个别年份；指数内部存在显著个股收益差异，选股关键在于事前有效识别。三个方向各有侧重：A500在广阔市场分散寻找Alpha，中证红利除高股息外更重要是分红质量，创业板指除成长外更重要是成长兑现。</div>
+        <div class="who">公众号：富国基金 · 蔡卡尔（量化投资研究部总经理）</div>
+      </div>
+      <div class="vp-card">
+        <span class="vno">15</span><h4>有质量的超额要兼顾竞争力与稳定性，找到属于自己的配置锚</h4>
+        <div class="log">蔡卡尔强调，评价指数增强要看超额的质量——既要有竞争力，也要关注稳定性。策略会在结语中提出，展望2027真正重要的或许不是猜中每一次波动，而是找到属于自己的配置锚。</div>
+        <div class="who">公众号：富国基金 · 蔡卡尔 / 策略会结语</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ 共识与分歧 -->
+  <section>
+    <h2><span class="idx">④</span>共识与分歧<span class="sub">来自当日观点归纳</span></h2>
+    <div class="cd-grid">
+      <div class="cd-box cons">
+        <h3>共识</h3>
+        <ul>
+          <li>跨年配置的核心命题是「科技与债务谁主沉浮」：全球债务进入敏感区间、海外实际利率居高，而AI属于需求突变、不符合固有周期规律。</li>
+          <li>负面盈利预期已较大程度计入估值，从现在到明年或有一次不错的反弹；春季躁动约20个交易日构成未来一季度的安全边际窗口。</li>
+          <li>权益仍具相对配置价值：沪深300股权风险溢价处于近十年75.4%分位（Wind，截至2026/12/9），低利率环境提供支撑。</li>
+          <li>黄金再配置窗口逐渐打开：2026年经历三轮冲击后供需趋稳，2027年加息如何结束与中期美元走弱是最核心观察变量。</li>
+          <li>配置纪律上强调先选Beta再选Alpha、固收作为配置基座，并以哑铃（红利+主题）应对盈利降速的基准假设。</li>
+        </ul>
+      </div>
+      <div class="cd-box div">
+        <h3>分歧</h3>
+        <ul>
+          <li><b>2027主线归属：</b>马全胜把命题设为「科技与债务谁主沉浮」、强调债务压力；刘晨明则强调AI是需求突变、不符合固有周期，主张打破「牛市一旦走熊就无幻想」的宿命论。</li>
+          <li><b>反弹节奏：</b>刘晨明认为春季躁动提供安全边际、看好一次不错的反弹；蔡卡尔提示即使在历史高ERP环境下短期收益仍有较大不确定性，较长持有期才呈现明显差异。</li>
+          <li><b>财政与结构：</b>刘晨明把「能否打破财政纪律」列为第一变数并点出上海地产、特高压、算力网的结构机会；马全胜更强调国内低利率与强货币是配置前提、固收是配置基座。</li>
+          <li><b>出口链：</b>刘晨明看到出口5大类全线提速、AI高增但分化；但变数在于美联储加息与中欧贸易关系，景气延续性存在分歧。</li>
+          <li><b>Alpha来源：</b>蔡卡尔认为宽基指增多年正Alpha、选股关键在事前识别；刘晨明的基准假设则偏向哑铃防守、更依赖红利+主题的贝塔与主题弹性。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑤ 原始素材清单 -->
+  <section>
+    <h2><span class="idx">⑤</span>原始素材清单<span class="sub">MCP 同步日期：2026-12-20</span></h2>
+    <div class="att">
+      <table>
+        <tr><th>素材</th><th>市场日期</th><th>状态</th></tr>
+        <tr><td>大V知识库（MCP）</td><td>2026-12-19</td><td class="miss">命中 0 篇（周六休市，无当日新增文档）</td></tr>
+        <tr><td>富国基金（MCP）</td><td>2026-12-19</td><td class="ok">命中 2 篇，正文可读 2 篇</td></tr>
+        <tr><td>剔除：富国基金《一周大赏 年末对账，你今年的AI消费有多少？》</td><td>2026-12-19</td><td class="miss">生活随笔 / 留言送话费活动推广，仅取「大模型指挥机器人」一句产业观察</td></tr>
+        <tr><td>MCP 解析失败 / 无正文文档</td><td>2026-12-19</td><td class="ok">0 篇</td></tr>
+      </table>
+      <div class="note">
+<b>数据源与同步：</b>自 2026-11-30 起本任务不再读取 163 邮箱，改为直接读取「富国文档库」MCP。本日从「大V知识库 / 富国基金」读取市场日期 2026-12-19 的文档；MCP 同步时间 2026-12-20 07:04（北京）。MCP 的 ask 工具未配置模型、知识检索索引暂不可用，故采用文档清单 + 正文读取方式。<br><b>素材偏少说明：</b>今日市场日期为周六（休市），大V知识库无标题以 2026-12-19 开头的新增文档（命中 0 篇）；实质观点全部来自富国基金「一起投12月专场」跨年策略会纪要（三位嘉宾：马全胜、蔡卡尔、刘晨明）。<br><b>剔除篇目：</b><br>
+· 富国基金《一周大赏 | 年末对账，你今年的AI消费有多少？》—— 生活随笔 / 热点盘点 + 留言送话费活动推广，正文多为图片；仅「大模型指挥机器人」一句具产业指向，已并入观点 12，其余不纳入。<br><b>口径说明：</b>KPI「沪深300股权风险溢价 75.4% 分位」来自策略会纪要引用 Wind 数据（截至 2026/12/9）；「春季躁动约20个交易日」「出口5大类全线提速」均为嘉宾在策略会中的公开表述，非当日交易数据。本报告为公开观点聚合，不构成投资建议。
+      </div>
+      <p style="margin-top:12px;font-size:12.5px;color:var(--sub)">MCP 同步日期：2026-12-20｜来源：富国文档库 MCP · 富国基金｜市场日期为同步日前一天（2026-12-19，周六）。</p>
+    </div>
+  </section>
+
+  <div class="foot">本报告由自动化任务每日生成 · 数据来源为公开自媒体观点聚合，仅供研究参考，不构成投资建议</div>
+
+</div>
+
+
+<noscript><style>.vpanel{display:block!important}.vtab-bar{display:none}</style></noscript>
+<script>
+(function(){
+  var bar=document.getElementById('vtab-bar');
+  if(!bar)return;
+  var tabs=bar.querySelectorAll('.vtab');
+  function activate(id){
+    tabs.forEach(function(t){t.classList.toggle('active', t.getAttribute('data-tab')===id);});
+    document.querySelectorAll('.vpanel').forEach(function(p){p.classList.toggle('active', p.id===id);});
+    try{localStorage.setItem('md-vtab-active', id);}catch(e){}
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){activate(t.getAttribute('data-tab'));});
+  });
+  var saved=null;
+  try{saved=localStorage.getItem('md-vtab-active');}catch(e){}
+  var valid=saved && document.getElementById(saved);
+  activate(valid?saved:tabs[0].getAttribute('data-tab'));
+})();
+</script>
+</body>
+</html>

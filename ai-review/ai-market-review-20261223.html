@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI产业链日度复盘 2026-12-23</title>
+<style>
+:root{
+  --red:#ff4757;--up:#ff4757;--green:#00d4aa;--dn:#00d4aa;--flat:#b9c0cc;
+  --bg:#f4f6fa;--card:#ffffff;--line:#e3e8f0;
+  --txt:#1f2937;--sub:#6b7280;--muted:#9ca3af;
+  --blue:#1d4ed8;--blue-l:#eef2ff;--purple:#6d28d9;--purple-l:#f5f3ff;
+  --amber:#d97706;--amber-l:#fef3c7;--green-l:#ecfdf5;--green-d:#059669;
+  --grad:linear-gradient(135deg,#1e3a8a,#4f46e5 60%,#7c3aed);
+  --radius:14px;--radius-s:10px;
+  --shadow:0 1px 3px rgba(16,24,40,.05);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;padding-bottom:60px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header{background:var(--grad);color:#fff;padding:32px 0 26px;border-radius:0 0 24px 24px}
+.hd-in{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px}
+.hd-tag{font-size:12px;letter-spacing:2px;opacity:.85;background:rgba(255,255,255,.15);display:inline-block;padding:4px 12px;border-radius:20px;margin-bottom:12px}
+h1{font-size:26px;font-weight:700;letter-spacing:1px}
+.hd-date{font-size:13px;opacity:.9;margin-top:6px}
+.temp-badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:10px 20px;text-align:center;backdrop-filter:blur(4px)}
+.temp-num{font-size:32px;font-weight:700;line-height:1.1}
+.temp-lbl{font-size:12px;opacity:.9;margin-top:2px}
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin-top:18px;box-shadow:var(--shadow)}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.sec-ico{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#fff;flex-shrink:0;background:var(--grad)}
+h2{font-size:16px;font-weight:700}
+.sec-sub{font-size:12px;color:var(--sub);margin-left:auto}
+.verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+.vd-card{background:var(--blue-l);border:1px solid #c7d7fe;border-radius:12px;padding:14px 16px}
+.vd-card.purple{background:var(--purple-l);border-color:#ddd6fe}
+.vd-card.amber{background:var(--amber-l);border-color:#fde68a}
+.vd-t{font-size:13px;font-weight:700;color:#1e3a8a;margin-bottom:4px}
+.vd-card.purple .vd-t{color:var(--purple)}.vd-card.amber .vd-t{color:var(--amber)}
+.vd-d{font-size:13px;color:#374151;line-height:1.55}
+.temp-wrap{display:flex;align-items:center;gap:34px;flex-wrap:wrap}
+.temp-gauge{width:170px;height:170px;position:relative;flex-shrink:0}
+.temp-gauge svg{transform:rotate(-90deg)}
+.temp-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.temp-big{font-size:40px;font-weight:700;color:var(--red)}
+.temp-small{font-size:12px;color:var(--sub)}
+.temp-items{flex:1;min-width:280px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ti{background:#f9fafb;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.ti-t{font-size:12px;color:var(--sub)}
+.ti-v{font-size:15px;font-weight:600;margin-top:2px}
+.ti-v.up{color:var(--red)}.ti-v.dn{color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{font-size:12px;color:#5b6478;font-weight:700;background:#f5f6fa;text-align:left;padding:9px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
+th.num{text-align:right}
+td{padding:10px;border-bottom:1px solid #f0f2f6;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f8fafc}
+.up{color:var(--red)}.dn{color:var(--green)}
+.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.rank{display:inline-flex;align-items:center;gap:6px}
+.rank i{width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-style:normal;font-weight:600;background:var(--blue-l);color:#1e3a8a}
+.chip{display:inline-block;font-size:11px;padding:2px 8px;border-radius:12px;font-weight:500;white-space:nowrap}
+.chip.hw{background:var(--blue-l);color:#1e3a8a}
+.chip.sc{background:#fce7f3;color:#be185d}
+.chip.ap{background:var(--purple-l);color:var(--purple)}
+.chip.term{background:var(--green-l);color:var(--green-d)}
+.bar{height:7px;border-radius:4px;background:#eef1f6;overflow:hidden;min-width:70px}
+.bar-fill{height:100%;border-radius:4px;background:var(--red)}
+.bar-fill.dn{background:var(--green)}
+.flow-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.flow-item{background:#f9fafb;border:1px solid var(--line);border-radius:12px;padding:14px}
+.flow-name{font-size:13px;font-weight:600}
+.flow-val{font-size:18px;font-weight:700;margin-top:4px}
+.flow-sub{font-size:11px;color:var(--sub);margin-top:3px}
+.flow-note{font-size:12px;color:var(--muted);margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.news{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid #f0f2f6}
+.news:last-child{border-bottom:none}
+.news-badge{flex-shrink:0;width:44px;height:44px;border-radius:11px;background:var(--purple-l);color:var(--purple);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;font-weight:600;line-height:1.2}
+.news-badge b{font-size:14px}
+.news-t{font-size:14px;font-weight:600}
+.news-d{font-size:13px;color:#4b5563;margin-top:3px}
+.news-s{font-size:12px;color:var(--muted);margin-top:5px}
+.val-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.val-card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#f9fafb}
+.val-n{font-size:22px;font-weight:700}
+.val-n.hot{color:var(--amber)}
+.val-t{font-size:12px;color:var(--sub);margin-top:2px}
+.warn{background:var(--amber-l);border:1px solid #fde68a;border-radius:12px;padding:14px 18px;margin-top:16px;font-size:13px;color:#92400e}
+.warn b{color:#b45309}
+.outlook{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ol-card{border:1px solid var(--line);border-radius:12px;padding:16px}
+.ol-card.focus{border-color:#bfdbfe;background:#eff6ff}
+.ol-card.risk{border-color:#fecaca;background:#fef2f2}
+.ol-t{font-size:14px;font-weight:600;margin-bottom:10px}
+.ol-card.focus .ol-t{color:var(--blue)}.ol-card.risk .ol-t{color:#dc2626}
+.ol-list{font-size:13px;color:#374151;padding-left:18px;line-height:1.9}
+footer{margin-top:24px;text-align:center;font-size:12px;color:var(--muted);padding:16px 0 0}
+.disc{background:#f9fafb;border:1px solid var(--line);border-radius:12px;padding:14px 20px;font-size:12px;color:var(--muted);margin-top:20px;line-height:1.8}
+.disc b{color:#6b7280}
+details.cat{background:#f9fafb;border:1px solid var(--line);border-radius:12px;margin-top:14px;overflow:hidden}
+details.cat>summary{cursor:pointer;padding:12px 16px;font-size:13px;font-weight:600;color:#1e3a8a;list-style:none;display:flex;align-items:center;gap:8px;user-select:none}
+details.cat>summary::before{content:"▸";transition:transform .2s;color:var(--blue);font-size:12px}
+details.cat[open]>summary::before{transform:rotate(90deg)}
+details.cat>summary::-webkit-details-marker{display:none}
+.cat-body{padding:0 16px 14px}
+.cat-group{margin-top:12px}
+.cat-group-t{font-size:12px;font-weight:600;color:var(--purple);margin-bottom:6px;padding:4px 10px;background:var(--purple-l);border-radius:8px;display:inline-block}
+.cat-group.blue .cat-group-t{color:#1e3a8a;background:var(--blue-l)}
+.cat-group.green .cat-group-t{color:var(--green-d);background:var(--green-l)}
+.cat-row{font-size:12.5px;color:#374151;line-height:1.75;padding-left:4px;margin-top:4px}
+.cat-row b{color:var(--txt)}
+.dl-btn{display:inline-flex;align-items:center;gap:6px;background:var(--grad);color:#fff;text-decoration:none;font-size:12px;font-weight:600;padding:9px 18px;border-radius:20px;margin-top:14px;border:none;cursor:pointer}
+.dl-btn:hover{opacity:.92}
+@media(max-width:760px){
+  .verdict,.flow-grid,.val-cards,.outlook{grid-template-columns:1fr}
+  .hd-in{flex-direction:column;align-items:flex-start}
+  .temp-items{grid-template-columns:1fr}
+  section{padding:20px 16px}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="hd-in">
+<div>
+<span class="hd-tag">AI INDUSTRY REVIEW</span>
+<h1>AI产业链日度复盘</h1>
+<div class="hd-date">2026-12-23 星期三 · 收盘静态快照</div>
+</div>
+<div class="temp-badge">
+<div class="temp-num">14<span style="font-size:16px">°C</span></div>
+<div class="temp-lbl">产业链情绪温度 · 冰点</div>
+</div>
+</div>
+</header>
+
+<section>
+<div class="sec-head"><div class="sec-ico">①</div><h2>今日结论</h2><div class="sec-sub">AI硬件缩量续挫17赛道0涨17跌 / 龙头0涨10跌 / 晋级率9.09%官方 / 广度13%冰点 / 地量变盘</div></div>
+<div class="verdict">
+<div class="vd-card hot"><div class="vd-t">AI硬件缩量续挫·17赛道0涨17跌·龙头0涨10跌</div><div class="vd-d">上一交易日（12/22）AI硬件全线重挫后今日继续缩量下行——上证3578.63 -0.68%/创业板指2227.33 -2.52%/科创50 1246.21 -2.67%（双创均跌超2.5%），成交13185.89亿（约1.32万亿、较昨14427.86亿缩量约1242亿、地量再现）、红盘率13%（较昨19%回落6个百分点）、跌停25家。AI产业链17赛道 0 涨 17 跌——AIPC-6.05%/PCB-5.88%/CPO-4.88%/AI手机-4.12%/大模型-4.03%领跌，服务器-1.26%相对抗跌；龙头 0 涨 10 跌连续两日全军覆没，沪电股份-6.92%/中际旭创-6.38%（创年内新低）/新易盛-6.00%重挫；6 大核心成交额约 1283 亿（成交额口径、较昨约1462亿缩量约179亿），6只ETF全跌（通信ETF华夏-4.40%/创业板人工智能ETF华宝-4.20%领跌）。</div></div>
+<div class="vd-card purple"><div class="vd-t">催化 · 光刻机光刻胶逆势·食品水产与玄学活跃</div><div class="vd-d">美国出口管制升级倒逼国产替代+中国半导体行业协会呼吁反制，光刻机/光刻胶东方嘉盛/西陇科学/华亚智能/奥普光电/彤程新材涨停、波长光电涨超10%；SEMI上修2026全球半导体设备销售额至1820亿美元(+35.1%)；食品水产反复活跃（水产品+2.20%/水域改革+2.08%、安记食品2连板/同庆楼/好当家/东方海洋涨停），玄学羊字辈东方海洋缩量涨停/九阳股份午后上板/百洋股份4天2板，量子科技东信和平4天2板/恒宝股份3天2板；银行+1.18%/保险+1.12%防御居前。财联社收盘涨停32只、封板率64%、连板5只、晋级率9.09%（官方），最高粤宏远A一字5连板/三星新材5天4板。</div></div>
+<div class="vd-card amber"><div class="vd-t">风险 · 晋级率不足一成·连板腰斩·反核失败</div><div class="vd-d">连板由11只缩至5只、三连板及以上仅1只、官方晋级率9.09%（上一交易日11只连板仅1只晋级）；早盘反核受大盘拖累失败，二六三/吉大正元最终跌超8%，国光电器/电科芯片2连跌停、锋龙股份跌停、*ST发展连续10日跌停；AI硬件CPO-4.88%/PCB-5.88%/AIPC-6.05%续挫，中际旭创创年内新低（较历史高点回撤超73%）、沪电股份-6.92%/新易盛-6.00%重挫；AI算力芯片122.6x/液冷103.0x/寒武纪135.0x估值仍高，红盘率13%广度冰点、连续两日超4400只下跌，需防高位补跌与估值消化。</div></div>
+<details class="cat"><summary>展开三大催化分组</summary><div class="cat-body">
+<div class="cat-group"><span class="cat-group-t">海外映射（产业事件与外围扰动）</span><div class="cat-row">隔夜外盘与芯片消息扰动延续，A股算力硬件连续第二日下跌——自建AIPC-6.05%/PCB-5.88%/CPO-4.88%/AI手机-4.12%/液冷-3.64%/半导体设备-3.59%领跌，沪电股份-6.92%/中际旭创-6.38%/新易盛-6.00%/中芯国际-3.67%重挫，中际旭创创年内新低（较历史高点回撤超73%）；概念端HIT电池-4.68%/华为概念-4.67%/钙钛矿-4.33%/TOPCon-4.24%垫底。全场17赛道0涨17跌、龙头0涨10跌、6ETF全跌；但跌幅较昨（CPO-9.36%/PCB-8.00%）明显收敛、成交额由约1462亿缩至约1283亿，呈缩量续跌而非恐慌放量。港股恒生科技盘中涨逾3%、腾讯/网易/阿里/美团/京东/百度集体大涨，与A股背离。</div></div>
+<div class="cat-group blue"><span class="cat-group-t">国产 / 产业 / 政策</span><div class="cat-row"><b>光刻机光刻胶逆势爆发+国产替代逻辑强化</b>——美国出口管制升级倒逼国产替代，中国半导体行业协会呼吁对单边限制采取精准反制、重新审定美国半导体产品进口关税；东方嘉盛/西陇科学/华亚智能/奥普光电/彤程新材涨停、波长光电涨超10%；SEMI年终预测2026年全球半导体制造设备销售额达1820亿美元(+35.1%)、中国保持份额领先，国信证券测算ASML浸没式DUV产量约113台而我国2027-2028新增产能对应需求约220台，东吴证券认为国产导入时点前置。食品水产与玄学活跃（安记食品2连板/好当家/东方海洋/同庆楼涨停），量子科技东信和平4天2板/恒宝股份3天2板；银行+1.18%/保险+1.12%防御。财联社收盘涨停32只、封板率64%、连板5只、晋级率9.09%（官方）。</div></div>
+<div class="cat-group green"><span class="cat-group-t">算力硬件 / 题材承接</span><div class="cat-row">算力硬件全线尽墨——AIPC-6.05%/PCB-5.88%/CPO-4.88%/液冷-3.64%/半导体设备-3.59%/华为算力-3.08%下跌，沪电股份-6.92%/中际旭创-6.38%/新易盛-6.00%重挫，龙头0涨10跌；模型应用端服务器-1.26%/AI应用-1.93%/AI语料-2.27%相对抗跌，人工智能大模型-4.03%/AI智能体-2.46%/AIGC-2.36%下跌。6核心20日由3正3负改善为5正1负（仅PCB-6.58%为负），但6ETF全跌（通信ETF华夏-4.40%/创业板AI华宝-4.20%领跌）；机器人粤宏远A一字5连板（换手升至9.04%、高位分歧加剧）、广东鸿图/英洛华2连板，反核失败（二六三/吉大正元跌超8%）、国光电器2连跌停，题材承接高度集中于少数高标。</div></div>
+</div></details>
+</div>
+</section>
+
+<section>
+<div class="sec-head"><div class="sec-ico">②</div><h2>产业链情绪温度</h2><div class="sec-sub">14°C · 冰点</div></div>
+<div class="temp-wrap">
+<div class="temp-gauge"><svg width="170" height="170" viewBox="0 0 170 170" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#00d4aa"/><stop offset="50%" stop-color="#ffa502"/><stop offset="100%" stop-color="#ff4757"/>
+</linearGradient></defs>
+<circle cx="85" cy="85" r="72" fill="none" stroke="#eef0f5" stroke-width="14"/>
+<circle cx="85" cy="85" r="72" fill="none" stroke="url(#tg)" stroke-width="14" stroke-linecap="round" stroke-dasharray="452.4" stroke-dashoffset="389.1"/>
+</svg><div class="temp-center"><div class="temp-big">14°C</div><div class="temp-small">冰点</div></div></div>
+<div class="temp-items">
+<div class="ti"><div class="ti-t">板块分化</div><div class="ti-v dn">17 赛道 0 涨 17 跌——全线尽墨，AIPC -6.05% / PCB -5.88% / CPO -4.88% / AI手机 -4.12% / 大模型 -4.03% / 液冷 -3.64% / 半导体设备 -3.59% 领跌，服务器 -1.26% / AI应用 -1.93% / AI语料 -2.27% 相对抗跌</div></div><div class="ti"><div class="ti-t">龙头强弱</div><div class="ti-v dn">核心龙头 0 涨 10 跌——连续第二日全线收跌，沪电股份 -6.92% / 中际旭创 -6.38%（创年内新低） / 新易盛 -6.00% / 中芯国际 -3.67% / 科大讯飞 -2.68% / 工业富联 -2.62% / 中微公司 -2.54% / 北方华创 -2.46% / 寒武纪 -0.56% / 海光信息 -0.07%</div></div><div class="ti"><div class="ti-t">成交口径</div><div class="ti-v dn">6 大核心板块成交额合计约 1283 亿（注：东财push2当日探测 get=000 仍封锁，net_flow 实为成交额、无正负，net_5d/net_20d 不可用），较昨约1462亿缩量约179亿（缩量续跌）</div></div><div class="ti"><div class="ti-t">涨停线索</div><div class="ti-v dn">地量续跌·广度13%冰点——财联社收盘涨停32只（不含ST；脚本统计32只、含ST32只）、封板率64%（18股封板未遂、较昨53%回升11pct）、连板5只（较昨11只减6）、晋级率9.09%（财联社连板股分析官方口径、上一交易日11只连板仅1只晋级）；最高粤宏远A5连板、三星新材5天4板</div></div><div class="ti"><div class="ti-t">连板高度</div><div class="ti-v dn">广度13%冰点·晋级率9.09%官方——最高粤宏远A一字5连板（11/27以来累计涨96.79%）、三星新材5天4板，三连板及以上仅1只；封板率64%（18股封板未遂、较昨53%回升11pct）、晋级率9.09%（官方、较昨约33%大幅回落）；红盘13%（较昨19%回落）、涨停32只、跌停25家，呈「地量续跌、广度冰点、晋级率不足一成」形态</div></div><div class="ti"><div class="ti-t">趋势研判</div><div class="ti-v dn">17赛道0涨17跌、龙头0涨10跌、6核心成交额约1283亿，判定为地量缩量续跌下的全面退潮——昨日17赛道1涨16跌后今日0涨17跌，龙头连续两日0涨10跌，创业板指-2.52%/科创50-2.67%双创续挫、6核心成交额较昨约1462亿缩量约179亿；20日维度 6 核心由3正3负改善为5正1负（CPO +4.47% / 服务器 +8.44% / 液冷 +8.12% / 半导体 +2.00% / AI算力芯片 +0.64% 正，PCB -6.58% 负），今日AIPC-6.05%/PCB-5.88%/CPO-4.88%领跌但跌幅较昨明显收敛，中际旭创创年内新低、沪电股份-6.92%/新易盛-6.00%重挫；AI算力芯片122.6x/液冷103.0x估值仍高，地量后需观察缩量止跌与超跌修复</div></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="sec-head"><div class="sec-ico">③</div><h2>细分赛道排行</h2><div class="sec-sub">17 赛道 · 算力硬件/半导体/模型应用/AI终端</div></div>
+<table><thead><tr><th>赛道</th><th>分类</th><th class="num">涨幅%</th><th class="num">成交额(亿)</th><th class="num">换手%</th><th class="num">10日%</th><th>强度</th></tr></thead><tbody>
+<tr><td>服务器</td><td><span class="chip hw">算力硬件</span></td>
+<td class="num dn">-1.26%</td><td class="num">102</td>
+<td class="num">1.89</td><td class="num dn">-4.48%</td>
+<td><span class="bar"><span class="bar-fill dn" style="width:25%"></span></span></td></tr>
+<tr><td>AI 应用</td><td><span class="chip ap">模型应用</span></td>
+<td class="num dn">-1.93%</td><td class="num">50</td>
+<td class="num">1.60</td><td class="num dn">+0.56%</td>
+<td><span class="bar"><span class="bar-fill dn" style="width:39%"></span></span></td></tr>
+<tr><td>AI 语料</td><td><span class="chip ap">模型应用</span></td>
+<td class="num dn">-2.27%</td><td class="num">25</td>
+<td class="num">4.45</td><td class="num dn">-1.60%</td>
+<td><span class="bar"><span class="bar-fill dn" style="width:45%"></span></span></td></tr>
+<tr><td>AIGC</td><td><span class="chip ap">模型应用</span></td>
+<td class="num dn">-2.36%</td><td class="num">26</td>
+<td class="num">4.23</td><td class="num dn">-0.33%</td>
+<td><span class="bar"><span class="bar-fill dn" style="width:47%"></span></span></td></tr>
+<tr><td>数据中心</td><td><span class="chip hw">算力硬件</span></td>
+<td class="num dn">-2.38%</td><td class="num">41</td>
+<td class="num">1.82</td><td class="num dn">-2.79%</td>
+<td><span class="bar"><span class="bar-fill dn" style="width:48%"></span></span></td></tr>
+<tr><td>AI 算力芯片</td><td><span class="chip hw">算力硬件</span></td>
+<td class="num dn">-2.44%</td><td class="num">177</td>
+<td class="num">1.95</td><td class="num dn">-13.45%</td>
+<td><span class="bar"><span class="bar-fill dn" style="width:49%"></span></span></td></tr>
+<tr><td>AI 智能体</td><td><span class="chip ap">模型应用</span></td>
+<td class="num dn">-2.46%</td><td class="num">19</td>
+<td class="num">3.06</td><td class="num dn">+2.28%</td>
+<td><span class="bar"><span class="bar-fill dn" style="width:49%"></span></span></td></tr>
+<tr><td>半导体（申万二级）</td><td><span class="chip sc">半导体</span></td>
+<td class="num dn">-2.92%</td><td class="num">195</td>
+<td class="num">1.77</td><td class="num dn">-4.69%</td>
+<td><span class="bar"><span class="bar-fill dn" style="width:58%"></span></span></td></tr>
+<tr><td>华为算力</td><td><span class="chip hw">算力硬件</span></td>
+<td class="num dn">-3.08%</td><td class="num">152</td>
+<td class="num">8.70</td><td class="num dn">-20.39%</td>
+<td><span class="bar"><span class="bar-fill dn" style="width:62%"></span></span></td></tr>
+<tr><td>半导体材料</td><td><span class="chip sc">半导体</span></td>
+<td class="num dn">-3.33%</td><td class="num">63</td>
+<td class="num">3.44</td><td class="num dn">-7.91%</td>
+<td><span class="bar"><span class="bar-fill dn" style="width:67%"></span></span></td></tr>
+<tr><td>半导体设备</td><td><span class="chip sc">半导体</span></td>
+<td class="num dn">-3.59%</td><td class="num">172</td>
+<td class="num">2.28</td><td class="num dn">-8.81%</td>
+<td><span class="bar"><span class="bar-fill dn" style="width:72%"></span></span></td></tr>
+<tr><td>液冷概念</td><td><span class="chip hw">算力硬件</span></td>
+<td class="num dn">-3.64%</td><td class="num">23</td>
+<td class="num">2.89</td><td class="num dn">-10.64%</td>
+<td><span class="bar"><span class="bar-fill dn" style="width:73%"></span></span></td></tr>
+<tr><td>人工智能大模型</td><td><span class="chip ap">模型应用</span></td>
+<td class="num dn">-4.03%</td><td class="num">58</td>
+<td class="num">3.54</td><td class="num dn">-0.63%</td>
+<td><span class="bar"><span class="bar-fill dn" style="width:81%"></span></span></td></tr>
+<tr><td>AI 手机</td><td><span class="chip term">AI终端</span></td>
+<td class="num dn">-4.12%</td><td class="num">32</td>
+<td class="num">2.93</td><td class="num dn">-5.44%</td>
+<td><span class="bar"><span class="bar-fill dn" style="width:82%"></span></span></td></tr>
+<tr><td>共封装光模块 CPO</td><td><span class="chip hw">算力硬件</span></td>
+<td class="num dn">-4.88%</td><td class="num">529</td>
+<td class="num">5.72</td><td class="num dn">-11.31%</td>
+<td><span class="bar"><span class="bar-fill dn" style="width:98%"></span></span></td></tr>
+<tr><td>PCB 概念</td><td><span class="chip hw">算力硬件</span></td>
+<td class="num dn">-5.88%</td><td class="num">255</td>
+<td class="num">3.42</td><td class="num dn">-11.99%</td>
+<td><span class="bar"><span class="bar-fill dn" style="width:100%"></span></span></td></tr>
+<tr><td>AIPC</td><td><span class="chip term">AI终端</span></td>
+<td class="num dn">-6.05%</td><td class="num">36</td>
+<td class="num">7.95</td><td class="num dn">+0.14%</td>
+<td><span class="bar"><span class="bar-fill dn" style="width:100%"></span></span></td></tr>
+</tbody></table>
+<details class="cat"><summary>赛道分类口径说明</summary><div class="cat-body">
+<div class="cat-group blue"><span class="cat-group-t">算力硬件</span><div class="cat-row">AI 算力的物理基础设施：计算（AI算力芯片/服务器）· 互联（CPO光模块/PCB）· 散热供电（液冷）· 承载（数据中心/华为算力）。直接受益于 AI 资本开支，业绩兑现度最高。</div></div>
+<div class="cat-group"><span class="cat-group-t">半导体</span><div class="cat-row">AI 芯片的制造与上游：晶圆制造（半导体）· 设备（半导体设备）· 材料（半导体材料）。国产替代 + 景气周期双重属性。</div></div>
+<div class="cat-group purple"><span class="cat-group-t">模型应用</span><div class="cat-row">AI 软件与应用层：大模型 · AIGC · AI应用 · AI智能体 · AI语料。业绩兑现慢、主题属性强，与硬件端存在明显分化。</div></div>
+<div class="cat-group green"><span class="cat-group-t">AI终端</span><div class="cat-row">AI 落地的消费终端载体：AIPC · AI手机。由硬件迭代周期驱动，弹性随新品发布节奏波动。</div></div>
+<div class="cat-row" style="margin-top:10px"><b>六大核心赛道</b>（与 AI 算力主线关联度最高、当日成交额居前）：半导体、CPO光模块、PCB概念、服务器、AI算力芯片、液冷概念。</div>
+<div class="cat-row"><b>数据说明：</b>涨幅 / 成交额 / 换手 / 10日涨幅 / PE / 年内来自新浪财经 + 腾讯自选股（fetch_sina_tx.py，收盘静态快照；东财 push2 当日探测 get=000 仍封锁、clist/kline=200 混合态，主力资金降为「成交额」口径、无正负，net_5d/net_20d 不可用）；成交额单位为亿元。17 个 AI 细分赛道为自建成分股等权指数，其中华为算力 -3.08% 与新浪华为概念板块 -4.67% 口径不同，成分/权重口径不同、不作因果推断。</div>
+</div></details>
+</section>
+
+<section>
+<div class="sec-head"><div class="sec-ico">④</div><h2>资金动向</h2><div class="sec-sub">6 大核心板块 + AI相关ETF（成交额口径）</div></div>
+<div class="flow-grid"><div class="flow-item"><div class="flow-name">半导体</div>
+<div class="flow-val">194.9 亿</div>
+<div class="flow-sub">20日 +2.0%</div></div>
+<div class="flow-item"><div class="flow-name">CPO光模块</div>
+<div class="flow-val">529.4 亿</div>
+<div class="flow-sub">20日 +4.5%</div></div>
+<div class="flow-item"><div class="flow-name">PCB概念</div>
+<div class="flow-val">255.3 亿</div>
+<div class="flow-sub">20日 -6.6%</div></div>
+<div class="flow-item"><div class="flow-name">服务器</div>
+<div class="flow-val">102.3 亿</div>
+<div class="flow-sub">20日 +8.4%</div></div>
+<div class="flow-item"><div class="flow-name">AI算力芯片</div>
+<div class="flow-val">177.4 亿</div>
+<div class="flow-sub">20日 +0.6%</div></div>
+<div class="flow-item"><div class="flow-name">液冷概念</div>
+<div class="flow-val">23.3 亿</div>
+<div class="flow-sub">20日 +8.1%</div></div></div>
+<div class="flow-note"><b>解读：</b>注：东方财富 push2 当日探测 get=000（clist/kline=200 混合态，get 不可用），本日 6 大核心板块的 net_flow 实为当日成交额（亿元、无正负），net_5d/net_20d 不可用，故以「成交额 + 20日涨跌幅」呈现——CPO 529.4 亿、PCB 255.3 亿、半导体 194.9 亿、AI算力芯片 177.4 亿、服务器 102.3 亿、液冷 23.3 亿，合计约 1283 亿（较昨约1462亿缩量约179亿），CPO成交额居首但今日-4.88%续挫、中际旭创创年内新低；20日涨跌幅：6 大核心由昨3正3负改善为5正1负——服务器 +8.44%、液冷 +8.12%、CPO +4.47%、半导体 +2.00%、AI算力芯片 +0.64% 为正，仅 PCB -6.58% 为负，中期结构边际企稳；今日17赛道0涨17跌（AIPC-6.05%/PCB-5.88%/CPO-4.88%领跌，跌幅较昨明显收敛）、龙头0涨10跌（沪电股份-6.92%/中际旭创-6.38%/新易盛-6.00%重挫）、6ETF全跌，涨停32只/封板率64%/连板5只/晋级率9.09%（官方），两市成交1.32万亿地量、红盘13%，呈「地量续跌、广度13%冰点、晋级率不足一成、光刻机与食品逆势、算力硬件续挫」格局，成交额口径无法判断资金净流向，需结合价格与板块强度综合研判。</div>
+<table><thead><tr><th>ETF</th><th class="num">现价</th><th class="num">涨幅%</th><th class="num">成交额(亿)</th><th class="num">换手%</th></tr></thead><tbody>
+<tr><td>创业板人工智能ETF华夏</td><td class="num">0.73</td><td class="num dn">-4.17%</td><td class="num">4.51</td><td class="num">31.08</td></tr>
+<tr><td>创业板人工智能ETF华宝</td><td class="num">0.78</td><td class="num dn">-4.20%</td><td class="num">9.54</td><td class="num">20.12</td></tr>
+<tr><td>半导体设备ETF广发</td><td class="num">0.77</td><td class="num dn">-2.89%</td><td class="num">4.48</td><td class="num">4.07</td></tr>
+<tr><td>通信ETF华夏</td><td class="num">0.59</td><td class="num dn">-4.40%</td><td class="num">5.65</td><td class="num">5.36</td></tr>
+<tr><td>科创100ETF富国</td><td class="num">0.94</td><td class="num dn">-3.69%</td><td class="num">0.04</td><td class="num">1.09</td></tr>
+<tr><td>科创200ETF富国</td><td class="num">0.90</td><td class="num dn">-3.83%</td><td class="num">0.04</td><td class="num">4.33</td></tr>
+</tbody></table>
+</section>
+
+<section>
+<div class="sec-head"><div class="sec-ico">⑤</div><h2>龙头梯队</h2><div class="sec-sub">10 只核心龙头</div></div>
+<table><thead><tr><th>龙头</th><th class="num">现价</th><th class="num">涨幅%</th><th class="num">成交额(亿)</th><th class="num">PE(TTM)</th><th class="num">年内%</th><th>事件</th></tr></thead><tbody>
+<tr><td>中际旭创</td><td class="num">375.83</td>
+<td class="num dn">-6.38%</td><td class="num">175.5</td>
+<td class="num">17.0</td><td class="num dn">-39.72%</td><td style="font-size:15px">❄️</td></tr>
+<tr><td>寒武纪</td><td class="num">895.00</td>
+<td class="num dn">-0.56%</td><td class="num">66.3</td>
+<td class="num">135.0</td><td class="num dn">-35.61%</td><td style="font-size:15px"></td></tr>
+<tr><td>北方华创</td><td class="num">515.00</td>
+<td class="num dn">-2.46%</td><td class="num">41.6</td>
+<td class="num">64.8</td><td class="num dn">+8.53%</td><td style="font-size:15px"></td></tr>
+<tr><td>中芯国际</td><td class="num">111.60</td>
+<td class="num dn">-3.67%</td><td class="num">37.6</td>
+<td class="num">111.9</td><td class="num dn">-14.12%</td><td style="font-size:15px">❄️</td></tr>
+<tr><td>工业富联</td><td class="num">36.44</td>
+<td class="num dn">-2.62%</td><td class="num">28.3</td>
+<td class="num">13.6</td><td class="num dn">-42.77%</td><td style="font-size:15px">❄️</td></tr>
+<tr><td>新易盛</td><td class="num">163.45</td>
+<td class="num dn">-6.00%</td><td class="num">142.5</td>
+<td class="num">15.6</td><td class="num dn">-61.69%</td><td style="font-size:15px">❄️</td></tr>
+<tr><td>沪电股份</td><td class="num">67.95</td>
+<td class="num dn">-6.92%</td><td class="num">57.7</td>
+<td class="num">19.5</td><td class="num dn">-10.53%</td><td style="font-size:15px">❄️</td></tr>
+<tr><td>海光信息</td><td class="num">181.00</td>
+<td class="num dn">-0.07%</td><td class="num">40.4</td>
+<td class="num">122.6</td><td class="num dn">-19.91%</td><td style="font-size:15px"></td></tr>
+<tr><td>中微公司</td><td class="num">250.50</td>
+<td class="num dn">-2.54%</td><td class="num">41.5</td>
+<td class="num">47.7</td><td class="num dn">-19.54%</td><td style="font-size:15px">❄️</td></tr>
+<tr><td>科大讯飞</td><td class="num">35.94</td>
+<td class="num dn">-2.68%</td><td class="num">9.6</td>
+<td class="num">93.0</td><td class="num dn">-33.25%</td><td style="font-size:15px">❄️</td></tr>
+</tbody></table>
+<div style="font-size:11.5px;color:var(--muted);margin-top:8px">事件列图例：❄️ 当日显著下跌/利空信号 ｜ 🔥 当日上涨/利好或创新高信号</div>
+</section>
+
+<section>
+<div class="sec-head"><div class="sec-ico">⑥</div><h2>产业催化</h2><div class="sec-sub">今日驱动新闻</div></div>
+<div class="news"><div class="news-badge"><b>1</b>催化</div>
+<div><div class="news-t">财联社收盘：涨停32·封板率64%·连板5只·晋级率9.09%（官方）</div><div class="news-d">财联社12/23收盘涨停分析15:18显示全市场32股涨停（不含ST股、退市股；脚本统计32只、含ST32只）、18股封板未遂、封板率64%、连板股总数5只；连板股分析15:47显示三连板及以上1只、上一交易日11只连板仅1只晋级、官方晋级率9.09%；最高标机器人粤宏远A一字5连板（11/27以来累计涨96.79%）、玻璃三星新材5天4板</div><div class="news-s">较12/22（31涨停/封板率53%/连板11只/晋级率约33%推算/红盘19%/跌停25/成交1.44万亿）涨停+1、封板率回升11pct、连板腰斩至5只、晋级率大幅回落至9.09%、红盘率19%→13%、跌停持平25家、成交缩量约1242亿至1.32万亿；午盘28涨停/5连板/68%口径已剔除，采用收盘口径</div></div></div>
+<div class="news"><div class="news-badge"><b>2</b>催化</div>
+<div><div class="news-t">光刻机光刻胶逆势爆发·国产替代逻辑强化</div><div class="news-d">美国出口管制升级倒逼国产替代加速，中国半导体行业协会呼吁对单边限制采取精准反制、重新审定美国半导体产品进口关税；光刻机/光刻胶概念逆势走强——东方嘉盛/西陇科学/华亚智能/奥普光电/彤程新材涨停、波长光电涨超10%；SEMI年终预测2026年全球半导体制造设备销售额有望达1820亿美元(+35.1%)、中国保持份额领先；国信证券测算ASML浸没式DUV产量约113台 vs 我国2027-2028新增产能对应需求约220台</div><div class="news-s">东吴证券指出管制预期升温后晶圆厂倾向主动为国产材料与零部件提供验证窗口、国产导入时点前置；国泰海通认为立法层面利空逐步落地、悲观预期有望出清；但当日半导体设备赛道仍收-3.59%、半导体材料-3.33%，个股逆势与板块整体走势背离，需关注后续扩散</div></div></div>
+<div class="news"><div class="news-badge"><b>3</b>催化</div>
+<div><div class="news-t">食品水产与玄学活跃·银行保险高股息防御</div><div class="news-d">食品股反复活跃——安记食品2连板、同庆楼/好当家/东方海洋涨停；水产品+2.20%/水域改革+2.08%居概念涨幅前二；玄学羊字辈东方海洋缩量涨停/九阳股份午后上板/百洋股份4天2板/三羊马触及涨停，美好寓意同庆楼/合富中国涨停、红四方触及涨停；量子科技震荡回升（东信和平4天2板/恒宝股份3天2板）；行业公路桥梁+0.80%/家电行业+0.79%/金融行业+0.52%居前，每经板块口径银行+1.18%/保险+1.12%/证金持股+0.64%领涨</div><div class="news-s">机器人粤宏远A一字5连板（12/23换手升至9.04%、较前两日一字板不足1.5%明显放大，高位分歧加剧）、广东鸿图/英洛华2连板、银河电子/一彬科技涨停；反核失败（二六三撬开跌停板翻红后仍跌超8%、吉大正元跌超8%），国光电器/电科芯片2连跌停、锋龙股份跌停，*ST发展连续10日跌停；资金转向低位防御与题材抱团</div></div></div>
+<div class="news"><div class="news-badge"><b>4</b>催化</div>
+<div><div class="news-t">算力硬件缩量续挫·中际旭创创年内新低</div><div class="news-d">AI硬件方向集体下跌——自建AIPC-6.05%/PCB-5.88%/CPO-4.88%/液冷-3.64%/半导体设备-3.59%/半导体-2.92%领跌，10只核心龙头0涨10跌（沪电股份-6.92%/中际旭创-6.38%/新易盛-6.00%重挫）；中际旭创股价创年内新低、较历史高点回撤超73%，光库科技跌超10%、深南电路跌超8%、剑桥科技/德科立/长芯博创/杰普特跌超6%；端侧AI国光电器跌停、机器人概念震荡回落（锋龙股份跌停/五洲新春/巨轮智能走弱）</div><div class="news-s">概念端HIT电池-4.68%/华为概念-4.67%/钙钛矿-4.33%/TOPCon-4.24%垫底，每经板块口径铜缆高速连接-4.48%/F5G-4.42%/CPO-4.25%跌幅居前；较昨CPO-9.36%/PCB-8.00%跌幅明显收敛、但仍是连续第二日全线杀跌，6核心成交额约1283亿（较昨约1462亿缩量约179亿）、6ETF全跌</div></div></div>
+<div class="news"><div class="news-badge"><b>5</b>催化</div>
+<div><div class="news-t">地量变盘·横盘12日后向下取量·港股背离</div><div class="news-d">三大指数全线收绿——上证3578.63 -0.68%/创业板指2227.33 -2.52%/科创50 1246.21 -2.67%（双创均跌超2.5%），成交13185.89亿（约1.32万亿、较昨缩量约1242亿、百亿成交个股仅2只创年内次低），红盘率仅13%（717涨/4814跌/52平、连续第二日超4400只下跌）、跌停25家；证券时报指出成交额低于1.33万亿的「地量」行情此前集中于2025年1/4/5/6月，此后市场逐步企稳并放量上行；每经称自12/7以来缩量横盘12个交易日后第13天向下变盘，午后多只宽基ETF显著放量短暂带动指数回升</div><div class="news-s">港股上午走强、恒生科技指数一度大涨逾3%，腾讯/网易/阿里/美团/京东/百度集体大涨，与A股形成背离；6核心20日涨跌幅由昨3正3负改善为5正1负（仅PCB-6.58%为负），PE分化仍大（AI算力芯片122.6x/液冷103.0x/寒武纪135.0x/中芯国际111.9x），地量后需观察缩量止跌与估值消化节奏</div></div></div>
+</section>
+
+<section>
+<div class="sec-head"><div class="sec-ico">⑦</div><h2>估值与拥挤度</h2><div class="sec-sub">核心板块 PE + 20日涨跌幅</div></div>
+<div class="val-cards"><div class="val-card"><div class="val-n hot">42.9x</div>
+<div class="val-t">半导体 · PE(TTM)</div>
+<div class="val-t" style="margin-top:6px">20日 +2.0%</div></div>
+<div class="val-card"><div class="val-n hot">48.8x</div>
+<div class="val-t">CPO光模块 · PE(TTM)</div>
+<div class="val-t" style="margin-top:6px">20日 +4.5%</div></div>
+<div class="val-card"><div class="val-n hot">24.1x</div>
+<div class="val-t">PCB概念 · PE(TTM)</div>
+<div class="val-t" style="margin-top:6px">20日 -6.6%</div></div>
+<div class="val-card"><div class="val-n hot">122.6x</div>
+<div class="val-t">AI算力芯片 · PE(TTM)</div>
+<div class="val-t" style="margin-top:6px">20日 +0.6%</div></div>
+<div class="val-card"><div class="val-n hot">103.0x</div>
+<div class="val-t">液冷概念 · PE(TTM)</div>
+<div class="val-t" style="margin-top:6px">20日 +8.1%</div></div>
+<div class="val-card"><div class="val-n hot">21.7x</div>
+<div class="val-t">服务器 · PE(TTM)</div>
+<div class="val-t" style="margin-top:6px">20日 +8.4%</div></div></div>
+<div class="warn"><b>拥挤度提示：今日 6 大核心板块当日成交额合计约 1283 亿（东财push2探测 get=000 仍封锁，clist/kline=200 混合态、net_flow 实为成交额、无正负）——CPO 529.4 / PCB 255.3 / 半导体 194.9 / AI算力芯片 177.4 / 服务器 102.3 / 液冷 23.3 亿，较昨约1462亿缩量约179亿（缩量续跌）；六张 PE 卡中 AI算力芯片 122.6x、液冷 103.0x、CPO 48.8x、半导体 42.9x、PCB 24.1x、服务器 21.7x，估值分化明显——AI算力芯片/液冷仍在百倍上方，服务器/PCB相对合理；龙头寒武纪135.0x/海光信息122.6x/中芯国际111.9x亦处高位；20日维度 6 核心由3正3负改善为5正1负（仅PCB -6.58%为负），今日17赛道0涨17跌、龙头0涨10跌，两市成交13185.89亿（约1.32万亿、较昨缩量约1242亿、地量再现）、红盘仅13%、跌停25家；AI硬件全线尽墨（AIPC-6.05%/PCB-5.88%/CPO-4.88%领跌、沪电股份-6.92%/中际旭创-6.38%/新易盛-6.00%重挫，中际旭创创年内新低），光刻机光刻胶与食品水产逆势，短期缩量续跌、广度冰点，需防高位补跌与估值消化，关注地量后超跌修复节奏。</b></div>
+</section>
+
+<section>
+<div class="sec-head"><div class="sec-ico">⑧</div><h2>展望清单</h2><div class="sec-sub">关注 5 条 / 风险 5 条</div></div>
+<div class="outlook">
+<div class="ol-card focus"><div class="ol-t">关注</div><ol class="ol-list">
+<li>AI硬件地量续跌与修复节奏——17赛道0涨17跌，AIPC-6.05%/PCB-5.88%/CPO-4.88%/液冷-3.64%领跌，服务器-1.26%相对抗跌；龙头0涨10跌（沪电股份-6.92%/中际旭创-6.38%/新易盛-6.00%，中际旭创创年内新低）；6核心成交额约1283亿（较昨约1462亿缩量约179亿）、20日5正1负，关注跌幅收敛与地量后超跌修复节奏</li>
+<li>高标分歧与梯队承接——涨停32只（财联社收盘、脚本统计32只含ST32只）、封板率64%（18股封板未遂、较昨53%回升11pct）、连板5只（较昨11只减6）、晋级率9.09%（财联社连板股分析官方口径、上一交易日11只连板仅1只晋级）；最高粤宏远A一字5连板（换手升至9.04%）、三星新材5天4板，关注高标分歧与梯队承接</li>
+<li>光刻机光刻胶国产替代主线——美国出口管制升级+协会反制呼吁+SEMI上修2026全球半导体设备销售额至1820亿美元(+35.1%)，东方嘉盛/西陇科学/华亚智能/奥普光电/彤程新材涨停、波长光电涨超10%；但半导体设备赛道仍-3.59%、半导体材料-3.33%，关注自主可控催化能否由个股扩散至板块</li>
+<li>食品水产与银行高股息防御——水产品+2.20%/水域改革+2.08%居概念前二，安记食品2连板/同庆楼/好当家/东方海洋涨停；行业公路桥梁+0.80%/家电+0.79%/金融+0.52%居前，每经口径银行+1.18%/保险+1.12%领涨；ST批量跌停、次新股-2.45%，关注防御主线持续性与高低切换</li>
+<li>地量变盘与ETF结构——红盘13%（较昨19%回落）、跌停25家、成交1.32万亿缩量约1242亿（百亿成交个股仅2只），上证-0.68%/创业板-2.52%/科创50-2.67%三指全绿；6ETF全跌（通信ETF华夏-4.40%领跌），午后宽基ETF放量、港股恒生科技盘中涨逾3%，关注地量后企稳信号</li>
+</ol></div>
+<div class="ol-card risk"><div class="ol-t">风险</div><ol class="ol-list">
+<li>AI硬件全线尽墨·龙头连续两日全跌——AIPC-6.05%/PCB-5.88%/CPO-4.88%/液冷-3.64%/半导体设备-3.59%/华为算力-3.08%下跌，沪电股份-6.92%/中际旭创-6.38%/新易盛-6.00%/中芯国际-3.67%重挫，中际旭创创年内新低（较历史高点回撤超73%）；6核心成交额约1283亿较昨约1462亿缩量约179亿</li>
+<li>广度13%冰点与地量下行——红盘率13%（较昨19%回落6个百分点）、连续第二日超4400只下跌、跌停25家，创业板-2.52%/科创50-2.67%双创续挫，AI产业链17赛道0涨17跌、龙头0涨10跌、6ETF全跌，自12/7横盘12日后第13天向下变盘，缩量下科技成长风险偏好持续收缩</li>
+<li>晋级率9.09%与反核失败风险——连板由11只腰斩至5只、三连板及以上仅1只、官方晋级率9.09%（上一交易日11只连板仅1只晋级），二六三撬开跌停翻红后仍跌超8%、吉大正元跌超8%，国光电器/电科芯片2连跌停、*ST发展连续10日跌停，高位股退潮与追涨风险突出</li>
+<li>估值与高位兑现风险——AI算力芯片122.6x/液冷103.0x/寒武纪135.0x/中芯国际111.9x估值偏高，6核心20日虽改善为5正1负但PCB-6.58%仍负；粤宏远A换手由一字板不足1.5%骤升至9.04%、高位分歧加剧，需防高位补跌</li>
+<li>口径限制与外盘扰动——东财push2 get=000仍封锁下成交额口径无法判断资金净流向；17赛道为自建成分股等权指数、与新浪华为概念板块口径不同（成分/权重口径不同，不作因果推断）；隔夜外围科技股、美国出口管制与AI资本开支预期仍可能扰动风险偏好</li>
+</ol></div>
+
+<p><b>数据口径：</b>行情、K线与PE来自新浪财经 + 腾讯自选股（fetch_sina_tx.py，收盘静态快照；东财 push2 当日探测 get=000、clist/kline=200 混合态，未采用 fetch_em.py，主力资金降为「成交额」口径、无正负，net_5d/net_20d 不可用）；涨停/封板率/连板数据采用财联社收盘口径（12/23 收盘涨停分析15:18：32涨停/18股封板未遂/封板率64%/连板5只，连板股分析15:47：三连板及以上1只/官方晋级率9.09%，午盘28涨停/5连板/68%已剔除）；脚本统计涨停32只（含ST32只）与财联社32只（不含ST）口径交叉一致。PE 采用 PE(TTM)，年内采用年初至今涨跌幅；17 个 AI 细分赛道为自建成分股等权指数。</p>
+本报告为收盘数据复盘，仅供研究参考，不构成任何投资建议或买卖依据。市场有风险，决策需谨慎。</p>
+</div>
+</div>
+</body>
+</html>
